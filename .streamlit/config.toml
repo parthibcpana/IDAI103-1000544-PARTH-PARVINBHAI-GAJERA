@@ -1,21 +1,21 @@
 [theme]
 base = "light"
-primaryColor = "#16A34A"
-backgroundColor = "#F4F7F1"
-secondaryBackgroundColor = "#EAEFE6"
-textColor = "#132A1C"
+primaryColor = "#14532D"
+backgroundColor = "#F6F8F5"
+secondaryBackgroundColor = "#EDF1EA"
+textColor = "#112217"
 
 [theme.light]
-primaryColor = "#16A34A"
-backgroundColor = "#F4F7F1"
-secondaryBackgroundColor = "#EAEFE6"
-textColor = "#132A1C"
+primaryColor = "#14532D"
+backgroundColor = "#F6F8F5"
+secondaryBackgroundColor = "#EDF1EA"
+textColor = "#112217"
 
 [theme.dark]
 primaryColor = "#4ADE80"
-backgroundColor = "#0C140F"
-secondaryBackgroundColor = "#15221A"
-textColor = "#EBF2EC"
+backgroundColor = "#0B110D"
+secondaryBackgroundColor = "#131D16"
+textColor = "#EAF1EC"
 
 [global]
 minCachedMessageSize = 5000000

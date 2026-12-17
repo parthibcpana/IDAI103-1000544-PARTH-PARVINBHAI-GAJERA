@@ -22,8 +22,8 @@
 
 | Artifact | Purpose | Direct Link |
 | :--- | :--- | :--- |
-| **Main Web App** | AgroNova Dashboard, structured JSON engine, Altair matrix, and telemetry | [app.py](app.py) |
-| **Dependencies** | Lean deployment package list (`streamlit`, Gemini SDKs, `altair`, `requests`) | [requirements.txt](requirements.txt) |
+| **Main Web App** | Split-Rail Agronomy Workbench (`Field Advisory Desk`, `15 FA1 Prompts & 6-Country Validation`, `Usage Telemetry & Checklist Audit`) | [app.py](app.py) |
+| **Dependencies** | Lean deployment package list (`streamlit`, `google-genai`, `google-generativeai`, `altair`, `pandas`, `requests`) | [requirements.txt](requirements.txt) |
 | **Theme Configuration** | Dual Light (`#F4F7F1`) and Forest Obsidian Dark (`#0C140F`) theme parity | [.streamlit/config.toml](.streamlit/config.toml) |
 | **Visual Assets** | Downsampled 3D agronomy pillars, farmer personas, and SVG visuals | [assets/](assets/) |
 | **Live App URL** | Hosted Streamlit Community Cloud deployment | *Pending final Streamlit Cloud link & partner Welcome hook* |
@@ -32,16 +32,16 @@
 
 ## 1. Transforming FA1 Ideation into Working Software
 
-AgroNova AI translates the `4`-quadrant FA1 storyboard (`5` compulsory modules: Crop Planner, Soil & Nutrient, Pest & IPM, Weather & SMS, Sustainability) directly into a responsive Streamlit application tailored to regional pilot testing across **India**, **Ghana**, and **Canada**, alongside **Kenya**, **Tamil Nadu**, and **Brazil** scenarios.
+AgroNova AI converts the `4`-quadrant FA1 ideation storyboard (`5` core modules and all **`15` prompts `1A` through `5C`**) into an original **Asymmetrical Split-Rail Agronomy Workbench** calibrated for smallholder testing across **India**, **Ghana**, and **Canada**, plus **Kenya**, **Tamil Nadu**, and **Brazil** validation personas.
 
 ```mermaid
 flowchart LR
-    U["Farm Context (Country, Soil, Stage, Scale)"] --> W["Open-Meteo Live Weather Sensor"]
+    U["Farm Context (Country, Soil, Stage, Scale)"] --> W["5-Day Open-Meteo Forecast"]
     U --> P["Structured Prompt Compiler (1A to 5C)"]
     W --> P
-    P --> G["Gemini JSON Schema (Flash / Pro)"]
-    G --> B["What + Why Bento Cards & Altair Chart"]
-    B --> S["120-Token Offline SMS + 5-Point Checklist"]
+    P --> G["Gemini Engine (3.8 / 4 Series + /v1beta Auto-Discovery)"]
+    G --> B["What + Why Bento Cards, Diff View & Altair Weather Chart"]
+    B --> S["120-Token Offline SMS + KVK Safety Gate + 5-Point Checklist"]
 ```
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
@@ -86,7 +86,7 @@ Raw generative paragraphs overwhelm non-technical farmers with conversational fi
 ## 4. Usage Monitoring & 5-Point Feedback Checklist
 
 Every session starts clean (`0` seeded telemetry records) and tracks real queries across:
-- **Session Execution Telemetry (`Telemetry & Checklist` view):** Logs timestamp, pilot country, pillar module, Gemini model (`gemini-2.5-flash` / `gemini-2.5-pro` / `gemini-2.0-flash`), temperature, latency, and downloadable `.csv` logs.
+- **Live Execution Telemetry (`Usage Telemetry & Checklist Audit` tab):** Logs timestamp, pilot country, prompt ID (`1A` to `5C`), active Gemini model (`gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-3.5-flash-lite` via `google-genai` SDK + `/v1beta/models` auto-discovery), temperature, latency, and downloadable `.csv` logs.
 - **Interactive 5-Point Quality Evaluation Checklist:** Evaluators rate region specificity, valid `Why` logic, layperson simplicity, conciseness, and dosage safety directly beneath each generated plan.
 
 ### Quick Setup
