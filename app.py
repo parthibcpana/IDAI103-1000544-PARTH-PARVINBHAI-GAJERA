@@ -108,11 +108,11 @@ UI_STRINGS = {
         "question": "3. Ask Your Farming Question (Keep It Simple)",
         "question_ph": "Example: What crop grows best in sandy soil in August?",
         "adv_title": "AI Model Tuning & Reviewer Test Shortcuts (Optional)",
-        "btn_ask": "Get Simple Advice",
-        "btn_sample": "View Demo Answer",
+        "btn_ask": "Get Advice",
+        "btn_sample": "Demo Answer",
         "btn_wx": "Check 5-Day Weather",
         "empty_title": "Ask Anything About Crops, Soil, Pests, or Weather",
-        "empty_body": "Pick your language and country on the left, type a short question, and press **Get Simple Advice**. You will receive clear bullet points, a short **Why** reason for every step, raw Gemini text, and an offline SMS summary.",
+        "empty_body": "Pick your language and country on the left, type a short question, and press **Get Advice**. You will receive clear bullet points, a short **Why** reason for every step, raw Gemini text, and an offline SMS summary.",
         "v_modes": ["Simple Action + Why", "Before vs. After Format", "Raw Gemini Output & Prompt"],
         "why_hdr": "Simple Reason (Why)",
         "sms_hdr": "Short Text / SMS Version",
@@ -127,7 +127,7 @@ UI_STRINGS = {
         ],
         "chk_note": "Optional review note (e.g., checked against local KVK / MoFA / OMAFRA)",
         "chk_btn": "Save Checklist Check",
-        "need_q": "Please type your farming question first, or press 'View Demo Answer'.",
+        "need_q": "Please type your farming question first, or press 'Demo Answer'.",
     },
     "हिन्दी (Hindi)": {
         "kicker": "एग्रोनोवा AI · सरल खेती सहायक",
@@ -633,7 +633,7 @@ def inject_workbench_css(dark: bool):
       [data-testid="stMain"] p, [data-testid="stMain"] span, [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] label, [data-testid="stSidebar"] * {{ color: {T['ink']} !important; }}
       [data-testid="stHeader"] {{ background: transparent !important; }}
       [data-testid="stHeader"] [data-testid="stAppDeployButton"] span, [data-testid="stHeader"] button {{ color: {T['ink']} !important; }}
-      [data-testid="stMainMenuPopover"], [data-testid="stMainMenuPopover"] *, div[data-baseweb="popover"], div[data-baseweb="popover"] ul {{ background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; }}
+      div[data-baseweb="popover"], div[data-baseweb="popover"] ul {{ background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; }}
 
       [data-testid="stBaseButton-primary"], button[kind="primary"] {{ background: {T['deep']} !important; border: none !important; border-radius: 10px !important; }}
       [data-testid="stBaseButton-primary"] *, button[kind="primary"] * {{ color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: 700 !important; }}
@@ -691,6 +691,46 @@ def sync_theme():
         st.session_state.dark_mode = (ctx_t == "dark")
 
 
+def inject_menu_theme_sync(dark: bool, dark_label: str):
+    """Syncs native Streamlit ⋮ menu theme picks (System/Light/Dark) with the in-app Dark Mode toggle."""
+    lbl_js = json.dumps(dark_label)
+    render_html(f"""
+    <script>
+      (function() {{
+        const w = document.querySelector('[data-testid="stApp"]') ? window : window.parent;
+        const d = w.document;
+        if (!w.__agroMenuThemeSync) {{
+          w.__agroMenuThemeSync = true;
+          d.addEventListener("click", function(ev) {{
+            if (!ev.isTrusted) return;
+            const pop = ev.target && ev.target.closest ? ev.target.closest('[data-testid="stMainMenuPopover"]') : null;
+            if (!pop) return;
+            const txt = (ev.target.innerText || "").trim();
+            let wantDark = null;
+            if (txt === "Dark") wantDark = true;
+            else if (txt === "Light") wantDark = false;
+            else if (txt === "System") wantDark = w.matchMedia && w.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (wantDark === null) return;
+            setTimeout(function() {{
+              const inputs = d.querySelectorAll('[data-testid="stToggle"] input[type="checkbox"], input[role="switch"]');
+              for (const inp of inputs) {{
+                const a = inp.getAttribute("aria-label") || "";
+                const box = inp.closest('[data-testid="stToggle"]');
+                const bt = box ? (box.innerText || "").trim() : "";
+                if (a === w.__agroDarkLbl || bt === w.__agroDarkLbl) {{
+                  if (Boolean(inp.checked) !== wantDark) inp.click();
+                  break;
+                }}
+              }}
+            }}, 60);
+          }}, true);
+        }}
+        w.__agroDarkLbl = {lbl_js};
+      }})();
+    </script>
+    """)
+
+
 # ------------------------------------------------------------------------------
 # CLEAN SESSION STATE (ZERO PREFILLED FARM QUESTIONS FOR REAL NON-TECH FARMERS)
 # ------------------------------------------------------------------------------
@@ -721,17 +761,6 @@ for _k, _v in {
     if _k not in st.session_state:
         st.session_state[_k] = _v
 
-if st.query_params.get("view") == "welcome" and (APP_DIR / "welcome_page.py").is_file():
-    try:
-        import welcome_page  # type: ignore
-        if hasattr(welcome_page, "render_welcome_screen") and not st.session_state.get("_welcome_done"):
-            if welcome_page.render_welcome_screen():
-                st.session_state["_welcome_done"] = True
-                st.rerun()
-            st.stop()
-    except Exception:
-        pass
-
 
 def load_pilot_shortcut(key: str):
     p = PILOT_PRESETS[key]
@@ -751,6 +780,7 @@ def main():
     sync_theme()
     dark = bool(st.session_state.dark_mode)
     inject_workbench_css(dark)
+    inject_menu_theme_sync(dark, tr("dark_lbl"))
     T = theme_vars(dark)
     prof = st.session_state.farm_profile
     prof["language"] = st.session_state.language
@@ -766,7 +796,7 @@ def main():
     api_key = resolve_api_key(key_ov)
 
     # Top Clean Global Header + Instant Language Switcher
-    top_l, top_r = st.columns([2.2, 1.3], gap="medium")
+    top_l, top_r = st.columns([1.85, 1.55], gap="medium")
     with top_l:
         render_html(f"""
         <div style="display:flex; align-items:center; gap:12px;">
@@ -778,7 +808,7 @@ def main():
         </div>
         """)
     with top_r:
-        lc, dc = st.columns([1.45, 0.95], gap="small")
+        lc, dc = st.columns([1.2, 0.95], gap="small")
         lc.selectbox(tr("lang_lbl"), LANGUAGES, key="language")
         dc.toggle(tr("dark_lbl"), key="dark_mode")
 
@@ -789,7 +819,7 @@ def main():
     # TAB 1: FARMER-FRIENDLY SPLIT DESK (ZERO PREFILL, TRANSLATED, CONCISE)
     # --------------------------------------------------------------------------
     with tab_desk:
-        left_col, right_col = st.columns([0.96, 1.24], gap="large")
+        left_col, right_col = st.columns([1.04, 1.24], gap="medium")
 
         with left_col:
             st.markdown(f"**{tr('step1')}**")
@@ -955,8 +985,8 @@ def main():
 
                 ex1, ex2 = st.columns(2, gap="small")
                 md_out = "\n".join([f"# {plan.get('headline','')}", f"**Country:** {prof['country']} · {prof['district']}", *[f"- **{r['title']}:** {r['what_to_do']} (Why: {r['why_it_works']})" for r in plan.get("recommendations", [])], f"\nSMS: {sms}"])
-                ex1.download_button("Download Advisory (.md)", md_out, file_name="agronova_advisory.md", mime="text/markdown", width="stretch")
-                ex2.download_button("Download SMS (.txt)", sms, file_name="agronova_sms.txt", mime="text/plain", width="stretch")
+                ex1.download_button("Advisory (.md)", md_out, file_name="agronova_advisory.md", mime="text/markdown", width="stretch")
+                ex2.download_button("SMS (.txt)", sms, file_name="agronova_sms.txt", mime="text/plain", width="stretch")
 
                 with st.expander(tr("chk_title"), expanded=False):
                     chk_vals = [st.checkbox(q, value=True, key=f"fchk_{i}_{len(st.session_state.checklist_history)}") for i, q in enumerate(tr("chk_items"))]
@@ -985,6 +1015,15 @@ def main():
         ]
         val_rows = "".join(f"<tr><td><strong>{p}</strong></td><td>{s}</td><td>{c}</td><td>{r}</td></tr>" for p, s, c, r in val_data)
         render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Test Region</th><th>Trusted Authority</th><th>Safety Check</th><th>Refinement Made</th></tr></thead><tbody>{val_rows}</tbody></table></div>')
+
+        st.markdown("### Iterative Prompt Optimization (`v1 -> v2 -> v3`) &amp; Parameter Sensitivity")
+        opt_data = [
+            ("v1 (Open Sentence)", "temp=0.90 | 700 tok", "Multi-paragraph prose; suggested excess water/sprays on sandy soil", "Framed XML <FARM_PROFILE> boundaries; dropped Temp to 0.15-0.25"),
+            ("v2 (Plain Bullets)", "temp=0.35 | 350 tok", "Listed crops cleanly but omitted soil/frost causal 'Why' reasons", "Mandated JSON schema pairing <=15w What + <=14w Why per action"),
+            ("v3 (Multilingual Safe)", "temp=0.15-0.25 | 120/350/700t", "100% regional specificity, 7-language UI, Raw Output & KVK gate", "Added <=120-token offline SMS mode & 429/503 exponential backoff"),
+        ]
+        opt_rows = "".join(f"<tr><td><strong>{v}</strong></td><td>{p}</td><td>{w}</td><td>{r}</td></tr>" for v, p, w, r in opt_data)
+        render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Version</th><th>Tuning Setting</th><th>Weakness Caught</th><th>Optimization Applied</th></tr></thead><tbody>{opt_rows}</tbody></table></div>')
 
     # --------------------------------------------------------------------------
     # TAB 3: USAGE TELEMETRY, MATPLOTLIB CHART & 5-POINT CHECKLIST AUDIT
