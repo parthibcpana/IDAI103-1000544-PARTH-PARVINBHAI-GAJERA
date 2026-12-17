@@ -1,0 +1,25 @@
+[theme]
+base = "light"
+primaryColor = "#16A34A"
+backgroundColor = "#F4F7F1"
+secondaryBackgroundColor = "#EAEFE6"
+textColor = "#132A1C"
+
+[theme.light]
+primaryColor = "#16A34A"
+backgroundColor = "#F4F7F1"
+secondaryBackgroundColor = "#EAEFE6"
+textColor = "#132A1C"
+
+[theme.dark]
+primaryColor = "#4ADE80"
+backgroundColor = "#0C140F"
+secondaryBackgroundColor = "#15221A"
+textColor = "#EBF2EC"
+
+[global]
+minCachedMessageSize = 5000000
+maxCachedMessageAge = 100
+
+[browser]
+gatherUsageStats = false
