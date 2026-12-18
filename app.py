@@ -41,10 +41,9 @@ st.set_page_config(
 )
 
 # ------------------------------------------------------------------------------
-# EVALUATOR-ALIGNED MODELS, COUNTRIES, 5 FA1 PILLARS & 15 PROMPTS
+# EVALUATOR-ALIGNED MODELS, COUNTRIES, 5 PILLARS & 15 GUIDES
 # ------------------------------------------------------------------------------
 
-# Default free-tier active models per updated official setup specification
 DEFAULT_ACTIVE_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.8-flash",
@@ -69,14 +68,11 @@ LANGUAGES = [
     "Português (Portuguese)",
 ]
 
-SOIL_TYPES = [
-    "Sandy / Dry", "Loam / Balanced", "Heavy Clay",
-    "Black Cotton Soil", "Red / Slightly Acidic", "Unsure / Mixed",
-]
-SEASONS = ["Rainy / Monsoon", "Dry / Summer", "Cool / Winter", "Spring / Early Rains"]
-CROP_STAGES = ["Before Planting", "Young Seedling", "Growing / Vegetative", "Flowering / Grain Fill", "Ready to Harvest", "Post-Harvest Storage"]
+SOIL_TYPES = ["Sandy / Dry", "Loam", "Clay", "Black Soil", "Red Soil", "Mixed"]
+SEASONS = ["Rainy", "Dry / Summer", "Winter", "Spring"]
+CROP_STAGES = ["Pre-Sowing", "Seedling", "Growing", "Flowering", "Harvest", "Storage"]
 FARM_SCALES = ["Small Family Farm (1-3 acres)", "Medium Plot (4-25 acres)", "Larger Farm (25+ acres)"]
-FARM_STYLES = ["Low-Cost / Natural First", "Balanced Smallholder", "Irrigated Commercial"]
+FARM_STYLES = ["Low-Cost / Natural", "Balanced Mixed", "Irrigated Commercial"]
 
 PILLARS = {
     "Crop Planner": {"icon": "icon_crop.png", "temp": 0.25, "focus": "Pick tough crops and safe spacings for local soil, season, and rain."},
@@ -86,38 +82,70 @@ PILLARS = {
     "Sustainability": {"icon": "icon_sustain.png", "temp": 0.40, "focus": "Save water, compost farm waste, and store grain without insect loss."},
 }
 
-# Full UI translation table so changing Preferred Language updates the entire page cleanly
+OPTION_TR = {
+    "हिन्दी (Hindi)": {
+        "Rainy": "बारिश / मानसून", "Dry / Summer": "गर्मी / सूखा", "Winter": "सर्दी / रबी", "Spring": "बसंत",
+        "Sandy / Dry": "रेतीली / सूखी", "Loam": "दोमट", "Clay": "चिकनी मिट्टी", "Black Soil": "काली मिट्टी", "Red Soil": "लाल मिट्टी", "Mixed": "मिश्रित",
+        "Pre-Sowing": "बुवाई से पहले", "Seedling": "नन्हा पौधा", "Growing": "बढ़वार अवस्था", "Flowering": "फूल / दाना बनना", "Harvest": "कटाई समय", "Storage": "अनाज भंडारण",
+        "Low-Cost / Natural": "कम लागत / जैविक", "Balanced Mixed": "संतुलित खेती", "Irrigated Commercial": "सिंचित व्यावसायिक",
+        "Crop Planner": "फसल और किस्म चयन", "Soil & Nutrient": "मिट्टी और पोषण", "Pest & IPM": "कीट और रोग नियंत्रण", "Weather & SMS": "मौसम और सुरक्षा", "Sustainability": "जल बचत और भंडारण",
+        "Other (Type Country)": "अन्य (देश का नाम लिखें)",
+    },
+    "Français (French)": {
+        "Rainy": "Saison des pluies", "Dry / Summer": "Saison sèche", "Winter": "Hiver", "Spring": "Printemps",
+        "Sandy / Dry": "Sableux / Sec", "Loam": "Limoneux", "Clay": "Argile", "Black Soil": "Terre noire", "Red Soil": "Sol rouge", "Mixed": "Mixte",
+        "Pre-Sowing": "Avant semis", "Seedling": "Jeune plant", "Growing": "Croissance", "Flowering": "Floraison", "Harvest": "Récolte", "Storage": "Stockage",
+        "Low-Cost / Natural": "Naturel à bas coût", "Balanced Mixed": "Mixte équilibré", "Irrigated Commercial": "Irrigué",
+        "Crop Planner": "Choix des cultures", "Soil & Nutrient": "Sol et nutriments", "Pest & IPM": "Lutte contre ravageurs", "Weather & SMS": "Météo et protection", "Sustainability": "Eau et stockage",
+        "Other (Type Country)": "Autre (Saisir le pays)",
+    },
+    "Español (Spanish)": {
+        "Crop Planner": "Plan de cultivos", "Soil & Nutrient": "Suelo y nutrientes", "Pest & IPM": "Control de plagas", "Weather & SMS": "Clima y protección", "Sustainability": "Agua y almacenamiento",
+        "Other (Type Country)": "Otro (Escribir país)",
+    },
+    "Português (Portuguese)": {
+        "Crop Planner": "Escolha de culturas", "Soil & Nutrient": "Solo e nutrientes", "Pest & IPM": "Pragas e manejo", "Weather & SMS": "Clima e proteção", "Sustainability": "Água e armazenagem",
+        "Other (Type Country)": "Outro (Digitar país)",
+    },
+}
+
+
+def tr_opt(val: str) -> str:
+    lang = st.session_state.get("language", "English")
+    return OPTION_TR.get(lang, {}).get(val, val)
+
+
 UI_STRINGS = {
     "English": {
         "kicker": "AGRONOVA AI · SIMPLE FARMING ASSISTANT",
         "subtitle": "Practical steps in plain words for farmers everywhere",
         "lang_lbl": "Preferred Language",
         "dark_lbl": "Dark Mode",
-        "tabs": ["Ask Your Question", "15 FA1 Prompts & Country Tests", "Usage Logs & Feedback"],
-        "step1": "1. Tell Us About Your Farm",
+        "eval_lbl": "Evaluator Mode",
+        "tabs": ["Ask a Question", "Ready-Made Farming Examples (15 Guides)", "Activity & Quality Check"],
+        "step1": "1. Your Farm Details",
         "country": "Your Country",
         "other_country": "Write Your Country Name",
-        "district": "Village, Town, or District",
+        "district": "Village or District",
         "district_ph": "e.g., Jodhpur, Tamale, Guelph",
-        "season": "Season / Time of Year",
+        "season": "Season",
         "soil": "Soil Type",
         "stage": "Crop Stage",
-        "scale": "Farm Size",
-        "style": "Farming Preference",
-        "pillar": "2. What Do You Need Help With?",
-        "question": "3. Ask Your Farming Question (Keep It Simple)",
+        "style": "Preference",
+        "pillar": "2. Help Topic",
+        "question": "3. Ask Your Farming Question",
         "question_ph": "Example: What crop grows best in sandy soil in August?",
-        "adv_title": "AI Model Tuning & Reviewer Test Shortcuts (Optional)",
-        "btn_ask": "Get Advice",
-        "btn_sample": "Demo Answer",
+        "adv_title": "AI Tuning & Reviewer Shortcuts",
+        "btn_ask": "Get Simple Advice",
+        "btn_sample": "View Demo Answer",
         "btn_wx": "Check 5-Day Weather",
         "empty_title": "Ask Anything About Crops, Soil, Pests, or Weather",
-        "empty_body": "Pick your language and country on the left, type a short question, and press **Get Advice**. You will receive clear bullet points, a short **Why** reason for every step, raw Gemini text, and an offline SMS summary.",
+        "empty_body": "Pick your language and country on the left, type a short question, and press **Get Simple Advice** (or **View Demo Answer**). You will see clear action steps, why each step works, and a short SMS summary.",
         "v_modes": ["Simple Action + Why", "Before vs. After Format", "Raw Gemini Output & Prompt"],
         "why_hdr": "Simple Reason (Why)",
         "sms_hdr": "Short Text / SMS Version",
         "safety_pfx": "Local Safety Check",
-        "chk_title": "5-Point Answer Quality Checklist (Verify Before Sharing)",
+        "chk_title": "5-Point Answer Quality Checklist (Tick Verified Items)",
         "chk_items": [
             "1. Specific to your exact region, climate, and soil?",
             "2. Explains a clear logical 'Why' after each suggestion?",
@@ -125,35 +153,35 @@ UI_STRINGS = {
             "4. Short, practical actions (neither vague nor too technical)?",
             "5. Avoids unsafe sprays or unverified chemical doses?",
         ],
-        "chk_note": "Optional review note (e.g., checked against local KVK / MoFA / OMAFRA)",
-        "chk_btn": "Save Checklist Check",
-        "need_q": "Please type your farming question first, or press 'Demo Answer'.",
+        "chk_note": "Optional review note (e.g., checked with KVK / MoFA / OMAFRA)",
+        "chk_btn": "Save Quality Check",
+        "need_q": "Please type your farming question first, or press 'View Demo Answer'.",
     },
     "हिन्दी (Hindi)": {
         "kicker": "एग्रोनोवा AI · सरल खेती सहायक",
         "subtitle": "हर किसान के लिए आसान भाषा में खेती की व्यावहारिक सलाह",
         "lang_lbl": "पसंदीदा भाषा",
         "dark_lbl": "डार्क मोड",
-        "tabs": ["अपना सवाल पूछें", "15 FA1 प्रॉम्प्ट और देश परीक्षण", "उपयोग लॉग और फीडबैक"],
-        "step1": "1. अपने खेत की जानकारी दें",
+        "eval_lbl": "समीक्षक मोड",
+        "tabs": ["अपना सवाल पूछें", "तैयार खेती उदाहरण (15 गाइड)", "गतिविधि और गुणवत्ता जांच"],
+        "step1": "1. आपके खेत की जानकारी",
         "country": "आपका देश",
         "other_country": "अपने देश का नाम लिखें",
-        "district": "गाँव, कस्बा या जिला",
+        "district": "गाँव या जिला",
         "district_ph": "उदा., जोधपुर, करनाल, तंजावुर",
-        "season": "मौसम / महीना",
-        "soil": "मिट्टी का प्रकार",
-        "stage": "फसल की अवस्था",
-        "scale": "खेत का आकार",
-        "style": "खेती का तरीका",
-        "pillar": "2. आपको किस विषय में मदद चाहिए?",
+        "season": "मौसम",
+        "soil": "मिट्टी",
+        "stage": "अवस्था",
+        "style": "तरीका",
+        "pillar": "2. सहायता विषय",
         "question": "3. अपना खेती से जुड़ा सवाल लिखें",
         "question_ph": "उदाहरण: अगस्त में रेतीली मिट्टी में कौन सी फसल उगाएं?",
-        "adv_title": "AI मॉडल ट्यूनिंग और परीक्षक शॉर्टकट (वैकल्पिक)",
-        "btn_ask": "आसान सलाह पाएं",
+        "adv_title": "AI ट्यूनिंग और परीक्षक शॉर्टकट",
+        "btn_ask": "सरल सलाह पाएं",
         "btn_sample": "डेमो उत्तर देखें",
         "btn_wx": "5-दिन का मौसम देखें",
         "empty_title": "फसल, मिट्टी, कीट या मौसम के बारे में पूछें",
-        "empty_body": "बाईं ओर अपनी भाषा और देश चुनें, छोटा सवाल लिखें और **आसान सलाह पाएं** दबाएं। आपको छोटे बिंदुओं, हर कदम के **क्यों** कारण, Gemini आउटपुट और छोटे SMS सारांश के साथ जवाब मिलेगा।",
+        "empty_body": "बाईं ओर अपनी भाषा और देश चुनें, छोटा सवाल लिखें और **सरल सलाह पाएं** (या **डेमो उत्तर देखें**) दबाएं। आपको छोटे कदम, हर कदम का सरल कारण और छोटा SMS सारांश मिलेगा।",
         "v_modes": ["सरल कदम + कारण (Why)", "पहले बनाम सुधार के बाद", "कच्चा Gemini उत्तर और प्रॉम्प्ट"],
         "why_hdr": "आसान कारण (क्यों करें)",
         "sms_hdr": "छोटा SMS संदेश",
@@ -163,38 +191,38 @@ UI_STRINGS = {
             "1. क्या सलाह आपके क्षेत्र और मिट्टी के अनुसार है?",
             "2. क्या हर सुझाव के साथ आसान कारण ('क्यों') दिया गया है?",
             "3. क्या भाषा हर किसान के समझने लायक सरल है?",
-            "4. क्या उपाय छोटे और सीधे काम के हैं (न ज़्यादा कठिन, न अधूरे)?",
+            "4. क्या उपाय छोटे और सीधे काम के हैं?",
             "5. क्या खतरनाक या बिना जांचे रसायनों से बचाव किया गया है?",
         ],
         "chk_note": "समीक्षा टिप्पणी (जैसे KVK / कृषि केंद्र से जांच)",
-        "chk_btn": "जांच सूची सहेजें",
+        "chk_btn": "गुणवत्ता जांच सहेजें",
         "need_q": "कृपया पहले अपना सवाल लिखें, या 'डेमो उत्तर देखें' दबाएं।",
     },
     "Twi / Akan": {
         "kicker": "AGRONOVA AI · KUAYƐ BOAFOƆ",
         "subtitle": "Kuayɛ afotusɛm a ɛda hɔ na ɛyɛ mmerɛw ma akuafoɔ nyinaa",
         "lang_lbl": "Kasa a Wopɛ",
-        "dark_lbl": "Sum Bea (Dark)",
-        "tabs": ["Bisa Wo Asɛm", "FA1 Nsɛmmisa 15 & Aman Nsɔhwɛ", "Dwumadi & Adwenkyerɛ"],
+        "dark_lbl": "Sum Bea",
+        "eval_lbl": "Nhwehwɛmu",
+        "tabs": ["Bisa Wo Asɛm", "Kuayɛ Nhwɛsoɔ 15", "Dwumadi & Pa Mu Nhwehwɛmu"],
         "step1": "1. Ka Wo Afuo Ho Asɛm",
         "country": "Wo Man",
         "other_country": "Kyerɛw Wo Man Din",
         "district": "Kurow anaa Mantam",
         "district_ph": "sɛ ebia Tamale, Kumasi, Jodhpur",
-        "season": "Bere / Osuo Bere",
+        "season": "Bere",
         "soil": "Asase Su",
         "stage": "Nnɔbaeɛ Tebea",
-        "scale": "Afuo Kɛseɛ",
         "style": "Kuayɛ Kwan",
-        "pillar": "2. Dɛn Mu Na Wohia Mmoa?",
+        "pillar": "2. Mmoa Afa",
         "question": "3. Kyerɛw Wo Kuayɛ Asɛmmisa",
-        "question_ph": "Nhwɛso: Afuo nnɔbae bɛn na ɛyɛ ma anhwea asase?",
-        "adv_title": "AI Nhyehyɛe & Nhwehwɛmu (Sɛ Wopɛ A)",
-        "btn_ask": "Nya Afotusɛm Tiawa",
-        "btn_sample": "Hwɛ Nhwɛso Mmuae",
-        "btn_wx": "Hwɛ Nna 5 Wim Tebea",
+        "question_ph": "Nhwɛso: Nnɔbae bɛn na ɛyɛ ma anhwea asase?",
+        "adv_title": "AI Nhyehyɛe & Nhwehwɛmu",
+        "btn_ask": "Nya Afotusɛm",
+        "btn_sample": "Hwɛ Nhwɛso",
+        "btn_wx": "Nna 5 Wim Tebea",
         "empty_title": "Bisa Nnɔbaeɛ, Asase, Mmoawa, anaa Wim Tebea Ho Asɛm",
-        "empty_body": "Yi wo kasa ne wo man wɔ benkum so, kyerɛw asɛmmisa tiawa, na mia **Nya Afotusɛm Tiawa**. Wobɛnya nsɛm ntiantiaa, **Ntiaa (Why)** nkyerɛmu, ne SMS tiawa.",
+        "empty_body": "Yi wo kasa ne wo man wɔ benkum so, kyerɛw asɛmmisa tiawa, na mia **Nya Afotusɛm** (anaa **Hwɛ Nhwɛso**) na woanya nsɛm ntiantiaa ne SMS tiawa.",
         "v_modes": ["Kwan Tiawa + Ntiaa", "Kan Ne Seesei Nsakrae", "Gemini Mmuae Ankasa"],
         "why_hdr": "Nea Enti (Why)",
         "sms_hdr": "SMS Nkrasɛm Tiawa",
@@ -209,33 +237,33 @@ UI_STRINGS = {
         ],
         "chk_note": "Nsɛm foforo (MoFA / kuayɛ adwumayɛni nhwehwɛmu)",
         "chk_btn": "Sie Nhwehwɛmu",
-        "need_q": "Yɛsrɛ kyerɛw wo asɛmmisa kan, anaa mia 'Hwɛ Nhwɛso Mmuae'.",
+        "need_q": "Yɛsrɛ kyerɛw wo asɛmmisa kan, anaa mia 'Hwɛ Nhwɛso'.",
     },
     "Français (French)": {
         "kicker": "AGRONOVA AI · CONSEILLER AGRICOLE SIMPLE",
         "subtitle": "Des conseils pratiques en mots simples pour tous les agriculteurs",
         "lang_lbl": "Langue préférée",
         "dark_lbl": "Mode sombre",
-        "tabs": ["Poser une question", "15 Tests FA1 & Pays", "Suivi d'usage & Avis"],
-        "step1": "1. Décrivez votre parcelle",
+        "eval_lbl": "Mode Évaluateur",
+        "tabs": ["Poser une question", "15 Guides Pratiques", "Suivi & Qualité"],
+        "step1": "1. Détails de la parcelle",
         "country": "Votre pays",
         "other_country": "Écrivez votre pays",
-        "district": "Village ou région",
+        "district": "Village ou district",
         "district_ph": "ex. Tamale, Guelph, Thiès",
-        "season": "Saison actuelle",
+        "season": "Saison",
         "soil": "Type de sol",
-        "stage": "Stade de la culture",
-        "scale": "Taille de la ferme",
-        "style": "Méthode souhaitée",
-        "pillar": "2. De quelle aide avez-vous besoin ?",
+        "stage": "Stade",
+        "style": "Méthode",
+        "pillar": "2. Sujet d'aide",
         "question": "3. Écrivez votre question agricole",
         "question_ph": "Exemple : Quelles cultures semer en sol sableux en août ?",
-        "adv_title": "Réglages IA & Raccourcis d'évaluation (Optionnel)",
-        "btn_ask": "Obtenir un conseil simple",
-        "btn_sample": "Voir un exemple",
-        "btn_wx": "Météo sur 5 jours",
+        "adv_title": "Réglages IA & Raccourcis d'évaluation",
+        "btn_ask": "Obtenir conseil",
+        "btn_sample": "Voir exemple",
+        "btn_wx": "Météo 5 jours",
         "empty_title": "Posez une question sur les cultures, sols, parasites ou météo",
-        "empty_body": "Choisissez votre langue et pays à gauche, écrivez une question courte puis cliquez **Obtenir un conseil simple** pour recevoir des actions courtes, le **Pourquoi**, la réponse brute Gemini et un SMS concis.",
+        "empty_body": "Choisissez votre langue et pays à gauche, écrivez une question courte puis cliquez **Obtenir conseil** (ou **Voir exemple**) pour voir des étapes claires, la raison et un SMS concis.",
         "v_modes": ["Action + Pourquoi", "Avant / Après Format", "Réponse brute Gemini"],
         "why_hdr": "Raison simple (Pourquoi)",
         "sms_hdr": "Version SMS courte",
@@ -248,35 +276,35 @@ UI_STRINGS = {
             "4. Actions courtes, concrètes et applicables sur le terrain ?",
             "5. Évite les doses chimiques dangereuses ou inventées ?",
         ],
-        "chk_note": "Note de validation (ex. vérifié avec conseiller agricole local)",
+        "chk_note": "Note de validation (conseiller agricole local)",
         "chk_btn": "Enregistrer l'avis",
-        "need_q": "Veuillez saisir votre question ou cliquer sur 'Voir un exemple'.",
+        "need_q": "Veuillez saisir votre question ou cliquer sur 'Voir exemple'.",
     },
     "Kiswahili (Swahili)": {
         "kicker": "AGRONOVA AI · MSAIDIZI RAHISI WA KILIMO",
         "subtitle": "Ushauri mfupi wa vitendo kwa lugha rahisi kwa wakulima",
         "lang_lbl": "Lugha Unayopendelea",
         "dark_lbl": "Hali ya Giza",
-        "tabs": ["Uliza Swali", "Majaribio 15 & Nchi", "Kumbukumbu & Maoni"],
-        "step1": "1. Eleza Shamba Lako",
+        "eval_lbl": "Hali ya Mkaguzi",
+        "tabs": ["Uliza Swali", "Miongozo 15 ya Kilimo", "Kumbukumbu & Ubora"],
+        "step1": "1. Maelezo ya Shamba",
         "country": "Nchi Yako",
         "other_country": "Andika Jina la Nchi",
         "district": "Kijiji au Wilaya",
         "district_ph": "mfano: Kitui, Arusha, Tamale",
         "season": "Msimu",
-        "soil": "Aina ya Udongo",
-        "stage": "Hatua ya Zao",
-        "scale": "Ukubwa wa Shamba",
-        "style": "Mtindo wa Kilimo",
-        "pillar": "2. Unahitaji Msaada Gani?",
+        "soil": "Udongo",
+        "stage": "Hatua",
+        "style": "Mtindo",
+        "pillar": "2. Msaada Unaohitaji",
         "question": "3. Andika Swali Lako la Kilimo",
         "question_ph": "Mfano: Mazao gani hustahimili ukame katika udongo wa kichanga?",
-        "adv_title": "Mipangilio ya AI na Majaribio (Hiari)",
-        "btn_ask": "Pata Ushauri Rahisi",
+        "adv_title": "Mipangilio ya AI na Majaribio",
+        "btn_ask": "Pata Ushauri",
         "btn_sample": "Tazama Mfano",
         "btn_wx": "Hali ya Hewa Siku 5",
         "empty_title": "Uliza Kuhusu Mazao, Udongo, Wadudu au Hali ya Hewa",
-        "empty_body": "Chagua lugha na nchi yako kushoto, andika swali fupi, kisha bonyeza **Pata Ushauri Rahisi** kupata hatua fupi, sababu ya **Kwa Nini**, jibu halisi la Gemini, na ujumbe wa SMS.",
+        "empty_body": "Chagua lugha na nchi kushoto, andika swali fupi, kisha bonyeza **Pata Ushauri** (au **Tazama Mfano**) kupata hatua fupi, sababu ya **Kwa Nini**, na ujumbe wa SMS.",
         "v_modes": ["Hatua + Kwa Nini", "Kabla na Baada ya Muundo", "Jibu Halisi la Gemini"],
         "why_hdr": "Sababu Rahisi (Kwa Nini)",
         "sms_hdr": "Ujumbe Mfupi wa SMS",
@@ -289,7 +317,7 @@ UI_STRINGS = {
             "4. Maelezo ni mafupi na ya vitendo shambani?",
             "5. Haina ushauri hatari wa kemikali zisizothibitishwa?",
         ],
-        "chk_note": "Maelezo ya ukaguzi (mf. ofisa ugani / KALRO)",
+        "chk_note": "Maelezo ya ukaguzi (ofisa ugani / KALRO)",
         "chk_btn": "Hifadhi Ukaguzi",
         "need_q": "Tafadhali andika swali lako kwanza, au bonyeza 'Tazama Mfano'.",
     },
@@ -298,26 +326,26 @@ UI_STRINGS = {
         "subtitle": "Pasos prácticos en palabras sencillas para cada agricultor",
         "lang_lbl": "Idioma preferido",
         "dark_lbl": "Modo oscuro",
-        "tabs": ["Hacer consulta", "15 Pruebas FA1 y Países", "Registros y Evaluación"],
-        "step1": "1. Cuéntanos sobre tu parcela",
+        "eval_lbl": "Modo Evaluador",
+        "tabs": ["Hacer consulta", "15 Guías Agrícolas", "Actividad y Calidad"],
+        "step1": "1. Datos de tu parcela",
         "country": "Tu país",
         "other_country": "Escribe tu país",
         "district": "Pueblo o distrito",
         "district_ph": "ej., Jalisco, Tamale, Guelph",
-        "season": "Época o temporada",
-        "soil": "Tipo de suelo",
-        "stage": "Etapa del cultivo",
-        "scale": "Tamaño de la finca",
-        "style": "Estilo de manejo",
-        "pillar": "2. ¿En qué necesitas ayuda?",
+        "season": "Época",
+        "soil": "Suelo",
+        "stage": "Etapa",
+        "style": "Estilo",
+        "pillar": "2. Área de ayuda",
         "question": "3. Escribe tu pregunta de campo",
         "question_ph": "Ejemplo: ¿Qué cultivos resisten sequía en suelo arenoso en agosto?",
-        "adv_title": "Ajustes del modelo y pruebas rápidas (Opcional)",
-        "btn_ask": "Obtener consejo simple",
-        "btn_sample": "Ver respuesta modelo",
-        "btn_wx": "Ver clima de 5 días",
+        "adv_title": "Ajustes del modelo y pruebas rápidas",
+        "btn_ask": "Obtener consejo",
+        "btn_sample": "Ver ejemplo",
+        "btn_wx": "Clima 5 días",
         "empty_title": "Consulta sobre cultivos, suelo, plagas o clima",
-        "empty_body": "Elige tu idioma y país a la izquierda, escribe una duda corta y presiona **Obtener consejo simple** para recibir viñetas breves, el **Por qué**, texto original de Gemini y un SMS corto.",
+        "empty_body": "Elige idioma y país a la izquierda, escribe una duda corta y presiona **Obtener consejo** (o **Ver ejemplo**) para recibir pasos breves, el **Por qué** y un SMS corto.",
         "v_modes": ["Acción + Por qué", "Antes vs. Después", "Respuesta Gemini original"],
         "why_hdr": "Razón sencilla (Por qué)",
         "sms_hdr": "Resumen corto por SMS",
@@ -330,35 +358,35 @@ UI_STRINGS = {
             "4. ¿Instrucciones breves y prácticas para el campo?",
             "5. ¿Evita dosis químicas peligrosas o sin respaldo?",
         ],
-        "chk_note": "Nota de revisión (ej. extensión agraria local)",
+        "chk_note": "Nota de revisión (extensión agraria local)",
         "chk_btn": "Guardar evaluación",
-        "need_q": "Escribe tu pregunta primero o haz clic en 'Ver respuesta modelo'.",
+        "need_q": "Escribe tu pregunta primero o haz clic en 'Ver ejemplo'.",
     },
     "Português (Portuguese)": {
         "kicker": "AGRONOVA AI · ASSISTENTE AGRÍCOLA SIMPLES",
         "subtitle": "Passos práticos em linguagem clara para produtores rurais",
         "lang_lbl": "Idioma preferido",
         "dark_lbl": "Modo escuro",
-        "tabs": ["Fazer Pergunta", "15 Testes FA1 e Países", "Registros e Avaliação"],
-        "step1": "1. Fale sobre sua lavoura",
+        "eval_lbl": "Modo Avaliador",
+        "tabs": ["Fazer Pergunta", "15 Guias Práticos", "Atividade e Qualidade"],
+        "step1": "1. Sobre sua lavoura",
         "country": "Seu país",
         "other_country": "Digite seu país",
         "district": "Cidade ou distrito",
         "district_ph": "ex., Barreiras, Tamale, Jodhpur",
-        "season": "Época do ano",
-        "soil": "Tipo de solo",
-        "stage": "Fase da cultura",
-        "scale": "Tamanho da área",
-        "style": "Estilo de manejo",
-        "pillar": "2. Em que você precisa de ajuda?",
+        "season": "Época",
+        "soil": "Solo",
+        "stage": "Fase",
+        "style": "Estilo",
+        "pillar": "2. Tema de ajuda",
         "question": "3. Escreva sua dúvida do campo",
         "question_ph": "Exemplo: O que plantar em solo arenoso seco neste mês?",
-        "adv_title": "Ajustes de IA e Testes de Avaliação (Opcional)",
-        "btn_ask": "Gerar Conselho Simples",
-        "btn_sample": "Ver Exemplo Pronto",
+        "adv_title": "Ajustes de IA e Testes de Avaliação",
+        "btn_ask": "Gerar Conselho",
+        "btn_sample": "Ver Exemplo",
         "btn_wx": "Previsão 5 Dias",
         "empty_title": "Pergunte sobre cultivos, solo, pragas ou clima",
-        "empty_body": "Escolha idioma e país à esquerda, escreva sua dúvida curta e clique em **Gerar Conselho Simples** para ver passos diretos, o **Por quê**, saída bruta do Gemini e SMS curto.",
+        "empty_body": "Escolha idioma e país à esquerda, escreva sua dúvida curta e clique em **Gerar Conselho** (ou **Ver Exemplo**) para ver passos diretos, o **Por quê** e SMS curto.",
         "v_modes": ["Ação + Por quê", "Antes vs. Depois", "Saída bruta Gemini"],
         "why_hdr": "Motivo simples (Por quê)",
         "sms_hdr": "Resumo para SMS",
@@ -373,7 +401,7 @@ UI_STRINGS = {
         ],
         "chk_note": "Nota de verificação (EMBRAPA / técnico local)",
         "chk_btn": "Salvar Avaliação",
-        "need_q": "Digite sua pergunta primeiro ou clique em 'Ver Exemplo Pronto'.",
+        "need_q": "Digite sua pergunta primeiro ou clique em 'Ver Exemplo'.",
     },
 }
 
@@ -385,30 +413,30 @@ def tr(key: str):
 
 
 FA1_PROMPT_LIBRARY = [
-    {"id": "1A", "pillar": "Crop Planner", "region": "Thanjavur, India", "prompt": "Place: Thanjavur, July Kharif, clay-loam soil, normal rain, small budget. Suggest 3 crops with short What + Why.", "summary": "ADT 43 paddy, bund Pearl Millet, and 45-day Okra coated with Trichoderma."},
-    {"id": "1B", "pillar": "Crop Planner", "region": "Yavatmal, Maharashtra", "prompt": "Yavatmal rainfed black soil, rains 18 days late. Give 2 fast crops and 1 water tip.", "summary": "Pigeonpea + 65d Green Gram intercrop with contour ridges and furrows."},
-    {"id": "1C", "pillar": "Crop Planner", "region": "Kitui, Kenya", "prompt": "Kitui, Kenya sandy soil 32C. Give 2 drought-hardy crops with spacing.", "summary": "Gadam Sorghum / Katumani Maize on 75cm tied ridges plus Green Grams."},
-    {"id": "2A", "pillar": "Pest & IPM", "region": "Karnal, Haryana", "prompt": "Wheat tillering stage with white powdery fungus on humid leaves. Give 1 organic step and 1 prevention tip.", "summary": "Wheat powdery mildew: wettable neem/sulfur first, cut excess urea, verify >25% threshold with KVK."},
-    {"id": "2B", "pillar": "Pest & IPM", "region": "Bahia, Brazil", "prompt": "Organic cotton flowering stage with bud caterpillars. Give ONLY natural steps.", "summary": "Pheromone traps, dusk Bacillus thuringiensis (Bt), and neem sparing beneficial insects."},
-    {"id": "2C", "pillar": "Pest & IPM", "region": "Madurai, Tamil Nadu", "prompt": "Tomato seedlings curling with whiteflies under leaves. Give 3 cheap actions.", "summary": "Yellow sticky traps, early rogueing of viral seedlings, and 2-row tall maize barrier."},
-    {"id": "3A", "pillar": "Weather & SMS", "region": "Ludhiana, Punjab", "prompt": "Ripe paddy facing 35mm rain and strong wind in 36h. Give 3 urgent steps.", "summary": "Stop irrigation now, stack cut bundles on high bunds under tarps, clear field drains."},
-    {"id": "3B", "pillar": "Weather & SMS", "region": "Kitui, Kenya", "prompt": "Pink-red tomatoes facing storm on Day 4 and rough truck road. When should farmer pick?", "summary": "Pick morning Day 1-2 at pink breaker stage before storm cracking; shade boxes cleanly."},
-    {"id": "3C", "pillar": "Weather & SMS", "region": "Southern Ontario, Canada", "prompt": "Sudden -2C freeze at 4 AM on vegetable seedlings. Give 3 cheap overnight steps.", "summary": "Moisten dry alleys by 3 PM for ground heat, seal row covers pre-dusk, vent above 4C."},
-    {"id": "4A", "pillar": "Soil & Nutrient", "region": "Kitui-Embu, Kenya", "prompt": "Acidic red loam (pH 5.4), low compost. Suggest tolerant crops and cheap pH fix.", "summary": "Plant beans/sweet potato while mixing compost + lime pre-sowing; skip ammonium sulfate."},
-    {"id": "4B", "pillar": "Soil & Nutrient", "region": "Odisha, India", "prompt": "Slightly acidic red soil (pH 5.5) in September. Suggest 3 tolerant crops + 1 cheap soil fix.", "summary": "Sow horse gram, cowpea, or finger millet; blend wood ash + rotted manure."},
-    {"id": "4C", "pillar": "Soil & Nutrient", "region": "Vidarbha, Maharashtra", "prompt": "Black cotton soil low N, high K. Give 3 rules to save fertilizer money.", "summary": "Band-place DAP beside rows, skip extra potash, split Urea after rain."},
-    {"id": "5A", "pillar": "Sustainability", "region": "Veneto, Italy", "prompt": "Humid grapes with mealybugs and mildew. Give 4 eco-friendly steps.", "summary": "Mating pheromone lures, morning potassium soap + neem, hoverfly strips, leaf thinning."},
-    {"id": "5B", "pillar": "Sustainability", "region": "Western Rajasthan, India", "prompt": "Dry sandy soil in Western Rajasthan. Give 3 cheap water-saving habits.", "summary": "Straw mulch (Palwar), earthen field bunds, and evening watering after 5 PM."},
-    {"id": "5C", "pillar": "Sustainability", "region": "Maharashtra & Kenya", "prompt": "Stored maize losing 15% grain to weevils. Give 3 chemical-free storage steps.", "summary": "Airtight triple PICS bags, bite-dry grain check, and 2% sun-dried neem leaves."},
+    {"id": "1A", "title": "July Kharif Clay-Loam Mix", "pillar": "Crop Planner", "region": "Thanjavur, India", "prompt": "Place: Thanjavur, July Kharif, clay-loam soil, normal rain, small budget. Suggest 3 crops with short What + Why.", "summary": "ADT 43 paddy, bund Pearl Millet, and 45-day Okra coated with Trichoderma."},
+    {"id": "1B", "title": "Late-Monsoon Crop Selection", "pillar": "Crop Planner", "region": "Yavatmal, Maharashtra", "prompt": "Yavatmal rainfed black soil, rains 18 days late. Give 2 fast crops and 1 water tip.", "summary": "Pigeonpea + 65d Green Gram intercrop with contour ridges and furrows."},
+    {"id": "1C", "title": "Hot Dryland Cereal + Legume", "pillar": "Crop Planner", "region": "Kitui, Kenya", "prompt": "Kitui, Kenya sandy soil 32C. Give 2 drought-hardy crops with spacing.", "summary": "Gadam Sorghum / Katumani Maize on 75cm tied ridges plus Green Grams."},
+    {"id": "2A", "title": "Wheat Leaf Mildew First-Aid", "pillar": "Pest & IPM", "region": "Karnal, Haryana", "prompt": "Wheat tillering stage with white powdery fungus on humid leaves. Give 1 organic step and 1 prevention tip.", "summary": "Wheat powdery mildew: wettable neem/sulfur first, cut excess urea, verify >25% threshold with KVK."},
+    {"id": "2B", "title": "Organic Cotton Caterpillar Control", "pillar": "Pest & IPM", "region": "Bahia, Brazil", "prompt": "Organic cotton flowering stage with bud caterpillars. Give ONLY natural steps.", "summary": "Pheromone traps, dusk Bacillus thuringiensis (Bt), and neem sparing beneficial insects."},
+    {"id": "2C", "title": "Tomato Whitefly Leaf Curl", "pillar": "Pest & IPM", "region": "Madurai, Tamil Nadu", "prompt": "Tomato seedlings curling with whiteflies under leaves. Give 3 cheap actions.", "summary": "Yellow sticky traps, early rogueing of viral seedlings, and 2-row tall maize barrier."},
+    {"id": "3A", "title": "Harvest Storm Drain Action", "pillar": "Weather & SMS", "region": "Ludhiana, Punjab", "prompt": "Ripe paddy facing 35mm rain and strong wind in 36h. Give 3 urgent steps.", "summary": "Stop irrigation now, stack cut bundles on high bunds under tarps, clear field drains."},
+    {"id": "3B", "title": "Tomato Pre-Storm Pick Timing", "pillar": "Weather & SMS", "region": "Kitui, Kenya", "prompt": "Pink-red tomatoes facing storm on Day 4 and rough truck road. When should farmer pick?", "summary": "Pick morning Day 1-2 at pink breaker stage before storm cracking; shade boxes cleanly."},
+    {"id": "3C", "title": "Overnight -2C Seedling Frost Guard", "pillar": "Weather & SMS", "region": "Southern Ontario, Canada", "prompt": "Sudden -2C freeze at 4 AM on vegetable seedlings. Give 3 cheap overnight steps.", "summary": "Moisten dry alleys by 3 PM for ground heat, seal row covers pre-dusk, vent above 4C."},
+    {"id": "4A", "title": "Acidic Red Soil Low-Cost Fix", "pillar": "Soil & Nutrient", "region": "Kitui-Embu, Kenya", "prompt": "Acidic red loam (pH 5.4), low compost. Suggest tolerant crops and cheap pH fix.", "summary": "Plant beans/sweet potato while mixing compost + lime pre-sowing; skip ammonium sulfate."},
+    {"id": "4B", "title": "September Acidic Red Soil Crops", "pillar": "Soil & Nutrient", "region": "Odisha, India", "prompt": "Slightly acidic red soil (pH 5.5) in September. Suggest 3 tolerant crops + 1 cheap soil fix.", "summary": "Sow horse gram, cowpea, or finger millet; blend wood ash + rotted manure."},
+    {"id": "4C", "title": "Black Cotton Fertilizer Savings", "pillar": "Soil & Nutrient", "region": "Vidarbha, Maharashtra", "prompt": "Black cotton soil low N, high K. Give 3 rules to save fertilizer money.", "summary": "Band-place DAP beside rows, skip extra potash, split Urea after rain."},
+    {"id": "5A", "title": "Eco Vineyard Pest Routine", "pillar": "Sustainability", "region": "Veneto, Italy", "prompt": "Humid grapes with mealybugs and mildew. Give 4 eco-friendly steps.", "summary": "Mating pheromone lures, morning potassium soap + neem, hoverfly strips, leaf thinning."},
+    {"id": "5B", "title": "Desert Mulch & Evening Watering", "pillar": "Sustainability", "region": "Western Rajasthan, India", "prompt": "Dry sandy soil in Western Rajasthan. Give 3 cheap water-saving habits.", "summary": "Straw mulch (Palwar), earthen field bunds, and evening watering after 5 PM."},
+    {"id": "5C", "title": "Chemical-Free Grain Storage", "pillar": "Sustainability", "region": "Maharashtra & Kenya", "prompt": "Stored maize losing 15% grain to weevils. Give 3 chemical-free storage steps.", "summary": "Airtight triple PICS bags, bite-dry grain check, and 2% sun-dried neem leaves."},
 ]
 
 PILOT_PRESETS = {
-    "India (Rajasthan Aug)": {"farmer": "Ramesh Patel", "country": "India", "district": "Jodhpur, Rajasthan", "season": "Rainy / Monsoon", "soil": "Sandy / Dry", "stage": "Before Planting", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural First", "pillar": "Crop Planner", "avatar": "farmer_ramesh.png", "authority": "ICAR / CAZRI Jodhpur", "city": "Jodhpur", "question": "What to grow in Rajasthan in August?"},
-    "Ghana (Tamale Maize)": {"farmer": "Kwame Mensah", "country": "Ghana", "district": "Tamale, Northern Region", "season": "Rainy / Monsoon", "soil": "Sandy / Dry", "stage": "Growing / Vegetative", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural First", "pillar": "Pest & IPM", "avatar": "farmer_kwame.png", "authority": "Ghana MoFA / CSIR-SARI", "city": "Tamale", "question": "Maize leaves have holes from caterpillars and rains are uneven. Give simple natural steps."},
-    "Canada (Ontario Frost)": {"farmer": "Claire Tremblay", "country": "Canada", "district": "Guelph, Southern Ontario", "season": "Spring / Early Rains", "soil": "Loam / Balanced", "stage": "Young Seedling", "scale": "Medium Plot (4-25 acres)", "style": "Balanced Smallholder", "pillar": "Weather & SMS", "avatar": "farmer_claire.png", "authority": "AAFC / OMAFRA Ontario", "city": "Guelph", "question": "Night freeze of -2C tonight on vegetable seedlings. Give fast cheap protection steps."},
-    "Kenya (Kitui Dryland)": {"farmer": "Amina Wanjiku", "country": "Kenya", "district": "Kitui County", "season": "Dry / Summer", "soil": "Red / Slightly Acidic", "stage": "Before Planting", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural First", "pillar": "Soil & Nutrient", "avatar": "farmer_amina.png", "authority": "KALRO / FAO Drylands", "city": "Kitui", "question": "Hard red clay dries fast after light rain. How do I trap water for sorghum?"},
-    "India TN (Paddy Pest)": {"farmer": "Kavitha Selvam", "country": "India", "district": "Thanjavur, Tamil Nadu", "season": "Rainy / Monsoon", "soil": "Heavy Clay", "stage": "Growing / Vegetative", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural First", "pillar": "Pest & IPM", "avatar": "farmer_kavitha.png", "authority": "TNAU / KVK Thanjavur", "city": "Thanjavur", "question": "Central shoots on 30-day paddy are drying yellow from borers. What safe steps come first?"},
-    "Brazil (Bahia Cerrado)": {"farmer": "Lucas Oliveira", "country": "Brazil", "district": "Barreiras, Bahia", "season": "Spring / Early Rains", "soil": "Red / Slightly Acidic", "stage": "Before Planting", "scale": "Medium Plot (4-25 acres)", "style": "Low-Cost / Natural First", "pillar": "Sustainability", "avatar": "farmer_lucas.png", "authority": "EMBRAPA / FAO Soils", "city": "Barreiras", "question": "Acidic red soil needs heavy fertilizer every year. How do I cut cost naturally?"},
+    "India (Rajasthan Aug)": {"farmer": "Ramesh Patel", "country": "India", "district": "Jodhpur, Rajasthan", "season": "Rainy", "soil": "Sandy / Dry", "stage": "Pre-Sowing", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural", "pillar": "Crop Planner", "question": "What to grow in Rajasthan in August?"},
+    "Ghana (Tamale Maize)": {"farmer": "Kwame Mensah", "country": "Ghana", "district": "Tamale, Northern Region", "season": "Rainy", "soil": "Sandy / Dry", "stage": "Growing", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural", "pillar": "Pest & IPM", "question": "Maize leaves have holes from caterpillars and rains are uneven. Give simple natural steps."},
+    "Canada (Ontario Frost)": {"farmer": "Claire Tremblay", "country": "Canada", "district": "Guelph, Southern Ontario", "season": "Spring", "soil": "Loam", "stage": "Seedling", "scale": "Medium Plot (4-25 acres)", "style": "Balanced Mixed", "pillar": "Weather & SMS", "question": "Night freeze of -2C tonight on vegetable seedlings. Give fast cheap protection steps."},
+    "Kenya (Kitui Dryland)": {"farmer": "Amina Wanjiku", "country": "Kenya", "district": "Kitui County", "season": "Dry / Summer", "soil": "Red Soil", "stage": "Pre-Sowing", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural", "pillar": "Soil & Nutrient", "question": "Hard red clay dries fast after light rain. How do I trap water for sorghum?"},
+    "India TN (Paddy Pest)": {"farmer": "Kavitha Selvam", "country": "India", "district": "Thanjavur, Tamil Nadu", "season": "Rainy", "soil": "Clay", "stage": "Growing", "scale": "Small Family Farm (1-3 acres)", "style": "Low-Cost / Natural", "pillar": "Pest & IPM", "question": "Central shoots on 30-day paddy are drying yellow from borers. What safe steps come first?"},
+    "Brazil (Bahia Cerrado)": {"farmer": "Lucas Oliveira", "country": "Brazil", "district": "Barreiras, Bahia", "season": "Spring", "soil": "Red Soil", "stage": "Pre-Sowing", "scale": "Medium Plot (4-25 acres)", "style": "Low-Cost / Natural", "pillar": "Sustainability", "question": "Acidic red soil needs heavy fertilizer every year. How do I cut cost naturally?"},
 }
 
 GROUNDED_SAMPLES = {
@@ -422,7 +450,7 @@ GROUNDED_SAMPLES = {
 
 
 # ------------------------------------------------------------------------------
-# COMPACT BACKEND: ASSETS, GLOBAL OPEN-METEO WEATHER, EVALUATOR-SPEC GEMINI CLIENT
+# COMPACT BACKEND: ASSETS, OPEN-METEO WEATHER, EVALUATOR-SPEC GEMINI CLIENT
 # ------------------------------------------------------------------------------
 
 
@@ -457,39 +485,26 @@ def fetch_5day_forecast(place_query: str, country_hint: str = "") -> dict | None
     """Dynamically geocodes ANY town or country via Open-Meteo and fetches 5-day rain + temp."""
     q = (place_query or country_hint or "Jodhpur").strip()
     try:
-        geo = requests.get(
-            "https://geocoding-api.open-meteo.com/v1/search",
-            params={"name": q, "count": 1, "language": "en", "format": "json"},
-            timeout=6,
-        ).json()
+        geo = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": q, "count": 1, "language": "en", "format": "json"}, timeout=6).json()
         results = geo.get("results") or []
         if not results and country_hint:
-            geo = requests.get(
-                "https://geocoding-api.open-meteo.com/v1/search",
-                params={"name": country_hint.strip(), "count": 1, "language": "en", "format": "json"},
-                timeout=6,
-            ).json()
+            geo = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": country_hint.strip(), "count": 1, "language": "en", "format": "json"}, timeout=6).json()
             results = geo.get("results") or []
         lat, lon = (results[0]["latitude"], results[0]["longitude"]) if results else (26.29, 73.02)
         city_lbl = results[0].get("name", q) if results else q
-        res = requests.get(
-            "https://api.open-meteo.com/v1/forecast",
-            params={"latitude": lat, "longitude": lon, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum", "forecast_days": 5, "timezone": "auto"},
-            timeout=6,
-        ).json()
+        res = requests.get("https://api.open-meteo.com/v1/forecast", params={"latitude": lat, "longitude": lon, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum", "forecast_days": 5, "timezone": "auto"}, timeout=6).json()
         cur, daily = res.get("current", {}), res.get("daily", {})
         if not cur or not daily.get("time"):
             return None
-        rows = [{"Day": d[5:], "Max_C": tmax, "Min_C": tmin, "Rain_mm": rain} for d, tmax, tmin, rain in zip(daily["time"], daily["temperature_2m_max"], daily["temperature_2m_min"], daily["precipitation_sum"])]
+        rows = [{"Day": d[5:], "Max_C": round(float(tmax), 1), "Min_C": round(float(tmin), 1), "Rain_mm": round(float(rain), 1)} for d, tmax, tmin, rain in zip(daily["time"], daily["temperature_2m_max"], daily["temperature_2m_min"], daily["precipitation_sum"])]
         return {"city": city_lbl, "temp_c": cur.get("temperature_2m"), "humidity": cur.get("relative_humidity_2m"), "wind_kmh": cur.get("wind_speed_10m"), "days": rows}
     except Exception:
         return None
 
 
 def resolve_api_key(ov: str = "") -> str:
-    # NOTE: Do NOT hardcode or commit live Google API keys into public source code.
-    # For local testing and Streamlit Cloud deployment, keep keys in .streamlit/secrets.toml
-    # (gitignored) or Streamlit Cloud Secrets (and revoke temporary keys right after grading).
+    # NOTE: Keep real GEMINI_API_KEY values inside gitignored .streamlit/secrets.toml or
+    # Streamlit Cloud Secrets (never committed to public files; revoke temporary keys after grading).
     for cand in (ov, None, os.getenv("GEMINI_API_KEY", "")):
         if cand is None:
             try:
@@ -553,7 +568,6 @@ def parse_json_response(raw: str) -> dict:
 
 
 def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp: float, max_tok: int, model_pool: list[str]) -> tuple[dict | None, str, str, float]:
-    """Evaluator-aligned google-genai caller with 429/503 exponential backoff (1s, 2s, 4s) and lighter backup fallback."""
     t0 = time.perf_counter()
     chain = [model] + [m for m in model_pool if m != model]
     last_err = ""
@@ -566,21 +580,14 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
                         cfg_args = {"system_instruction": sys_msg, "max_output_tokens": max_tok, "response_mime_type": "application/json"}
                         if use_temp:
                             cfg_args["temperature"] = temp
-                        resp = client.models.generate_content(
-                            model=cand,
-                            contents=usr_msg,
-                            config=genai_types.GenerateContentConfig(**cfg_args),
-                        )
+                        resp = client.models.generate_content(model=cand, contents=usr_msg, config=genai_types.GenerateContentConfig(**cfg_args))
                         txt = getattr(resp, "text", "") or ""
                         if txt.strip():
                             return parse_json_response(txt), txt, cand, round(time.perf_counter() - t0, 2)
                     except Exception as exc:
                         last_err = str(exc)
                         code = getattr(exc, "code", None)
-                        if genai_errors and isinstance(exc, genai_errors.APIError) and code in (429, 503):
-                            time.sleep(2 ** attempt)
-                            break  # retry outer attempt loop with backoff
-                        if code in (429, 503) or any(x in last_err for x in ("429", "503", "UNAVAILABLE")):
+                        if (genai_errors and isinstance(exc, genai_errors.APIError) and code in (429, 503)) or code in (429, 503) or any(x in last_err for x in ("429", "503", "UNAVAILABLE")):
                             time.sleep(2 ** attempt)
                             break
                         if use_temp and any(k in last_err.lower() for k in ("temperature", "unsupported", "invalid_argument")):
@@ -609,15 +616,15 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
 
 
 # ------------------------------------------------------------------------------
-# WORKBENCH CSS (CLEAN LIGHT/DARK PARITY, ZERO COPIED DOMES)
+# WORKBENCH CSS & LIVE MENU SYNC (FIXES LIGHT/DARK RADIOS, CODE, TOGGLES, STICKY BAR)
 # ------------------------------------------------------------------------------
 
 
 def theme_vars(dark: bool) -> dict:
     return (
-        {"bg": "#0B110D", "card": "#131D16", "soft": "#1A291F", "ink": "#EAF1EC", "muted": "#98AF9F", "accent": "#4ADE80", "deep": "#166534", "border": "rgba(234,241,236,0.14)", "warn": "#FBBF24", "risk": "#F87171"}
+        {"bg": "#0B110D", "card": "#131D16", "soft": "#1A291F", "ink": "#EAF1EC", "muted": "#98AF9F", "accent": "#4ADE80", "deep": "#166534", "border": "rgba(234,241,236,0.16)", "warn": "#FBBF24", "risk": "#F87171", "track": "#2B3A30"}
         if dark else
-        {"bg": "#F6F8F5", "card": "#FFFFFF", "soft": "#EDF1EA", "ink": "#112217", "muted": "#4C6454", "accent": "#14532D", "deep": "#14532D", "border": "rgba(17,34,23,0.12)", "warn": "#B45309", "risk": "#B91C1C"}
+        {"bg": "#F6F8F5", "card": "#FFFFFF", "soft": "#EDF1EA", "ink": "#112217", "muted": "#4C6454", "accent": "#14532D", "deep": "#14532D", "border": "rgba(17,34,23,0.13)", "warn": "#B45309", "risk": "#B91C1C", "track": "#C5D0C3"}
     )
 
 
@@ -629,10 +636,21 @@ def inject_workbench_css(dark: bool):
       :root, [data-testid="stAppViewContainer"], [data-testid="stApp"] {{ color-scheme: {cs}; }}
       [data-testid="stAppViewContainer"], [data-testid="stApp"], [data-testid="stMain"] {{ background-color: {T['bg']} !important; color: {T['ink']} !important; }}
       [data-testid="stSidebar"] {{ background: {T['soft']} !important; border-right: 1px solid {T['border']} !important; }}
-      [data-testid="stMain"] .block-container {{ max-width: 1260px !important; padding-top: 3.1rem !important; }}
+      [data-testid="stMain"] .block-container {{ max-width: 1260px !important; padding-top: 3.55rem !important; }}
       [data-testid="stMain"] p, [data-testid="stMain"] span, [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] label, [data-testid="stSidebar"] * {{ color: {T['ink']} !important; }}
-      [data-testid="stHeader"] {{ background: transparent !important; }}
+
+      /* Sticky Top Bar preventing Deploy / menu icon bleed over scrolled text + visible sidebar chevron */
+      [data-testid="stHeader"] {{ background: {T['bg']}EC !important; backdrop-filter: blur(8px); border-bottom: 1px solid {T['border']}; }}
       [data-testid="stHeader"] [data-testid="stAppDeployButton"] span, [data-testid="stHeader"] button {{ color: {T['ink']} !important; }}
+      [data-testid="stExpandSidebarButton"], [data-testid="collapsedControl"] button {{
+        background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 8px !important;
+      }}
+      [data-testid="stExpandSidebarButton"] *, [data-testid="stExpandSidebarButton"] svg, [data-testid="collapsedControl"] svg {{
+        color: {T['ink']} !important; fill: currentColor !important; stroke: currentColor !important;
+      }}
+      .st-key-wx_card {{
+        background: {T['card']} !important; border: 1px solid {T['border']} !important; border-radius: 14px !important; padding: 0.9rem 1rem !important; margin-bottom: 0.7rem !important;
+      }}
       div[data-baseweb="popover"], div[data-baseweb="popover"] ul {{ background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; }}
 
       [data-testid="stBaseButton-primary"], button[kind="primary"] {{ background: {T['deep']} !important; border: none !important; border-radius: 10px !important; }}
@@ -641,14 +659,27 @@ def inject_workbench_css(dark: bool):
         background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 10px !important;
       }}
       [data-testid="stBaseButton-secondary"] *, button[kind="secondary"] * {{ color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; }}
-      [data-testid="stExpander"], [data-testid="stAlert"], [data-testid="stMetric"] {{
+      [data-testid="stExpander"], [data-testid="stMetric"] {{
         background: {T['card']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important; border-radius: 12px !important;
       }}
-      [data-testid="stExpander"] summary, [data-testid="stExpander"] details > summary {{
-        background: {T['soft']} !important; background-color: {T['soft']} !important; color: {T['ink']} !important; border-radius: 10px !important;
+      [data-testid="stAlert"] {{
+        background: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']} !important;
+        border-left: 4px solid {T['accent']} !important; border-radius: 10px !important;
       }}
       [data-testid="stAlert"] *, [data-testid="stExpander"] summary * {{ background: transparent !important; color: {T['ink']} !important; }}
+      [data-testid="stExpander"] summary, [data-testid="stExpander"] details > summary {{
+        background: {T['soft']} !important; color: {T['ink']} !important; border-radius: 10px !important;
+      }}
 
+      /* Light/Dark Code Blocks & DataFrames (zero black-on-light or white-on-white bleed) */
+      [data-testid="stCode"], [data-testid="stCodeBlock"], [data-testid="stCode"] pre, [data-testid="stCode"] code {{
+        background: {T['soft']} !important; background-color: {T['soft']} !important; color: {T['ink']} !important;
+        border: 1px solid {T['border']} !important; border-radius: 10px !important; white-space: pre-wrap !important; word-break: break-word !important;
+      }}
+      [data-testid="stCode"] pre *, [data-testid="stCode"] code span {{ color: {T['ink']} !important; background: transparent !important; }}
+      [data-testid="stDataFrame"] {{ background: {T['card']} !important; border: 1px solid {T['border']} !important; border-radius: 12px !important; overflow: hidden !important; }}
+
+      /* Inputs, Textareas, Visible OFF Dark Switch, Hollow Unselected Radios & Checkboxes */
       [data-testid="stSelectbox"] .react-aria-ComboBox [role="group"],
       [data-testid="stSelectbox"] [data-baseweb="select"] > div,
       [data-testid="stTextInputRootElement"],
@@ -662,24 +693,48 @@ def inject_workbench_css(dark: bool):
       [data-testid="stSelectbox"] *, [data-testid="stTextInputRootElement"] input, [data-testid="stTextArea"] textarea {{
         color: {T['ink']} !important; -webkit-text-fill-color: {T['ink']} !important; opacity: 1 !important;
       }}
-      [data-baseweb="checkbox"] > span:first-of-type, [data-testid="stCheckbox"] label > span:first-child {{
-        background: {T['card']} !important; border: 1.5px solid {T['muted']} !important;
+      [data-testid="stToggle"] [data-baseweb="switch"] > div:first-child {{
+        background-color: {T['track']} !important; border: 1.5px solid {T['muted']} !important;
       }}
-      [data-baseweb="checkbox"]:has(input:checked) > span:first-of-type {{ background: {T['accent']} !important; border-color: {T['accent']} !important; }}
+      [data-testid="stToggle"] label:has(input:checked) [data-baseweb="switch"] > div:first-child {{
+        background-color: {T['accent']} !important; border-color: {T['accent']} !important;
+      }}
+      /* Light/Dark Checkbox & Radio (React Aria data-rac + BaseWeb fallback) */
+      [data-testid="stCheckbox"] label[data-rac] > div:first-child,
+      [data-testid="stCheckbox"] label[data-rac] > div:first-child::before,
+      [data-testid="stCheckbox"] label[data-rac] > div:first-child::after,
+      [data-baseweb="checkbox"] > span:first-of-type {{
+        background: {T['card']} !important; background-color: {T['card']} !important; border: 1.5px solid {T['muted']} !important; box-shadow: none !important;
+      }}
+      [data-testid="stCheckbox"][data-selected="true"] label[data-rac] > div:first-child,
+      [data-testid="stCheckbox"] label[data-selected="true"] > div:first-child,
+      [data-baseweb="checkbox"]:has(input:checked) > span:first-of-type {{
+        background: {T['accent']} !important; background-color: {T['accent']} !important; border-color: {T['accent']} !important;
+      }}
+      [data-testid="stRadio"] label[data-testid="stRadioOption"] > div > div:first-child,
+      [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child {{
+        background-color: {T['card']} !important; border: 1.8px solid {T['accent']} !important;
+      }}
+      [data-testid="stRadio"] label[data-testid="stRadioOption"] > div > div:first-child > div,
+      [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div {{
+        background-color: transparent !important;
+      }}
+      [data-testid="stRadio"] label[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child > div,
+      [data-testid="stRadio"] label:has(input:checked) [data-baseweb="radio"] > div:first-child > div {{
+        background-color: {T['accent']} !important;
+      }}
       [data-testid="stTabs"] [role="tablist"] button {{ background: transparent !important; color: {T['ink']} !important; }}
-      [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child {{ background-color: {T['card']} !important; border: 1.5px solid {T['accent']} !important; }}
-      [data-testid="stRadio"] label:has(input:not(:checked)) > div:first-child > div {{ background: transparent !important; }}
       [data-testid="stMain"] code {{ background: {T['soft']} !important; color: {T['ink']} !important; border: 1px solid {T['border']}; border-radius: 6px; padding: 1px 6px; }}
 
-      .wb-card {{ background: {T['card']}; border: 1px solid {T['border']}; border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 0.75rem; }}
-      .wb-row {{ display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 14px; padding: 0.85rem 1rem; background: {T['card']}; border: 1px solid {T['border']}; border-radius: 12px; margin-bottom: 0.55rem; }}
+      .wb-card {{ background: {T['card']}; border: 1px solid {T['border']}; border-radius: 14px; padding: 0.95rem 1.1rem; margin-bottom: 0.7rem; }}
+      .wb-row {{ display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 14px; padding: 0.82rem 1rem; background: {T['card']}; border: 1px solid {T['border']}; border-radius: 12px; margin-bottom: 0.55rem; }}
       .wb-why {{ background: {T['soft']}; border-radius: 10px; padding: 0.6rem 0.85rem; font-size: 0.87rem; }}
-      .wb-sms {{ background: {T['soft']}; border: 1px dashed {T['accent']}; border-radius: 12px; padding: 0.9rem 1.05rem; margin: 0.65rem 0; font-family: ui-monospace, monospace; font-size: 0.84rem; }}
+      .wb-sms {{ background: {T['soft']}; border: 1px dashed {T['accent']}; border-radius: 12px; padding: 0.88rem 1rem; margin: 0.65rem 0; font-family: ui-monospace, monospace; font-size: 0.84rem; }}
       .wb-tag {{ display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; background: {T['soft']}; border: 1px solid {T['border']}; margin-right: 6px; }}
       .wb-kicker {{ font-size: 0.71rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: {T['accent']} !important; }}
       .wb-tbl {{ width: 100%; border-collapse: collapse; font-size: 0.84rem; }}
       .wb-tbl th, .wb-tbl td {{ padding: 0.52rem 0.65rem; border-bottom: 1px solid {T['border']}; text-align: left; vertical-align: top; }}
-      @media (max-width: 820px) {{ [data-testid="stMain"] .block-container {{ padding-top: 3.1rem !important; }} .wb-row {{ grid-template-columns: 1fr !important; }} }}
+      @media (max-width: 820px) {{ [data-testid="stMain"] .block-container {{ padding-top: 3.4rem !important; }} .wb-row {{ grid-template-columns: 1fr !important; }} }}
     </style>
     """)
 
@@ -692,7 +747,7 @@ def sync_theme():
 
 
 def inject_menu_theme_sync(dark: bool, dark_label: str):
-    """Syncs native Streamlit ⋮ menu theme picks (System/Light/Dark) with the in-app Dark Mode toggle."""
+    """Syncs native Streamlit ⋮ menu / Settings theme choices seamlessly with dark_mode."""
     lbl_js = json.dumps(dark_label)
     render_html(f"""
     <script>
@@ -702,14 +757,14 @@ def inject_menu_theme_sync(dark: bool, dark_label: str):
         if (!w.__agroMenuThemeSync) {{
           w.__agroMenuThemeSync = true;
           d.addEventListener("click", function(ev) {{
-            if (!ev.isTrusted) return;
-            const pop = ev.target && ev.target.closest ? ev.target.closest('[data-testid="stMainMenuPopover"]') : null;
-            if (!pop) return;
+            if (!ev.isTrusted || !ev.target || !ev.target.closest) return;
+            const host = ev.target.closest('[data-testid="stMainMenuPopover"], [role="dialog"], div[data-baseweb="popover"]');
+            if (!host) return;
             const txt = (ev.target.innerText || "").trim();
             let wantDark = null;
             if (txt === "Dark") wantDark = true;
             else if (txt === "Light") wantDark = false;
-            else if (txt === "System") wantDark = w.matchMedia && w.matchMedia("(prefers-color-scheme: dark)").matches;
+            else if (txt === "System" || txt === "Use system setting") wantDark = w.matchMedia && w.matchMedia("(prefers-color-scheme: dark)").matches;
             if (wantDark === null) return;
             setTimeout(function() {{
               const inputs = d.querySelectorAll('[data-testid="stToggle"] input[type="checkbox"], input[role="switch"]');
@@ -722,7 +777,7 @@ def inject_menu_theme_sync(dark: bool, dark_label: str):
                   break;
                 }}
               }}
-            }}, 60);
+            }}, 80);
           }}, true);
         }}
         w.__agroDarkLbl = {lbl_js};
@@ -732,7 +787,7 @@ def inject_menu_theme_sync(dark: bool, dark_label: str):
 
 
 # ------------------------------------------------------------------------------
-# CLEAN SESSION STATE (ZERO PREFILLED FARM QUESTIONS FOR REAL NON-TECH FARMERS)
+# CLEAN SESSION STATE (ZERO PREFILLED FARM QUESTIONS FOR NON-TECH FARMERS)
 # ------------------------------------------------------------------------------
 
 DEFAULT_PROFILE = {
@@ -742,6 +797,7 @@ DEFAULT_PROFILE = {
 
 for _k, _v in {
     "dark_mode": False,
+    "eval_mode": False,
     "language": "English",
     "farm_profile": dict(DEFAULT_PROFILE),
     "active_pillar": "Crop Planner",
@@ -776,6 +832,28 @@ def load_pilot_shortcut(key: str):
     st.session_state.weather = None
 
 
+def render_weather_card(wx: dict, T: dict):
+    df_w = pd.DataFrame(wx["days"])
+    st.markdown(f"**{wx['city']} 5-Day Forecast** · {wx['temp_c']}°C · {wx['humidity']}% RH · {wx['wind_kmh']} km/h")
+    base = alt.Chart(df_w).encode(x=alt.X("Day:N", title="Day"))
+    bars = base.mark_bar(color="#0284C7", opacity=0.45, cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
+        y=alt.Y("Rain_mm:Q", title="Rain (mm)", axis=alt.Axis(format=".0f", tickMinStep=1)),
+        tooltip=["Day:N", alt.Tooltip("Rain_mm:Q", title="Rain (mm)"), alt.Tooltip("Max_C:Q", title="Max °C")],
+    )
+    line = base.mark_line(color=T["accent"], point=True, strokeWidth=2.4).encode(
+        y=alt.Y("Max_C:Q", title="Max Temp (°C)"),
+    )
+    chart = (
+        alt.layer(bars, line)
+        .resolve_scale(y="independent")
+        .properties(height=180, background="transparent")
+        .configure_axis(labelColor=T["ink"], titleColor=T["muted"], gridColor=T["border"])
+        .configure_view(stroke=None)
+    )
+    st.altair_chart(chart, width="stretch", theme=None)
+    st.caption("Blue Bars: Expected Rain (mm) | Green Line: Daily Max Temp (°C)")
+
+
 def main():
     sync_theme()
     dark = bool(st.session_state.dark_mode)
@@ -786,43 +864,46 @@ def main():
     prof["language"] = st.session_state.language
 
     with st.sidebar:
-        st.markdown(f"**{tr('adv_title')}**")
+        st.markdown("**Gemini API Setup**")
         key_ov = st.text_input("GEMINI_API_KEY", type="password", placeholder="Uses .streamlit/secrets.toml or .env")
         st.caption("Never commit private keys publicly. Delete temporary test keys after grading.")
-        if st.button("Reset Logs", width="stretch"):
+        st.divider()
+        st.toggle(tr("eval_lbl") + " (Model Tuning & Raw JSON)", key="eval_mode")
+        if st.button("Reset Activity Logs", width="stretch"):
             st.session_state.telemetry_logs, st.session_state.checklist_history, st.session_state.current_plan = [], [], None
             st.rerun()
 
     api_key = resolve_api_key(key_ov)
 
-    # Top Clean Global Header + Instant Language Switcher
+    # Top Masthead + Language Switcher + Dark & Evaluator Toggles
     top_l, top_r = st.columns([1.85, 1.55], gap="medium")
     with top_l:
         render_html(f"""
         <div style="display:flex; align-items:center; gap:12px;">
-          {icon_img(PILLARS[st.session_state.active_pillar]['icon'], 'AgroNova', px=46)}
+          {icon_img(PILLARS[st.session_state.active_pillar]['icon'], 'AgroNova', px=44)}
           <div>
             <div class="wb-kicker">{html.escape(tr('kicker'))}</div>
-            <div style="font-size:1.38rem; font-weight:900; letter-spacing:-0.4px;">{html.escape(tr('subtitle'))}</div>
+            <div style="font-size:1.34rem; font-weight:900; letter-spacing:-0.4px;">{html.escape(tr('subtitle'))}</div>
           </div>
         </div>
         """)
     with top_r:
-        lc, dc = st.columns([1.2, 0.95], gap="small")
+        lc, dc = st.columns([1.25, 0.95], gap="small")
         lc.selectbox(tr("lang_lbl"), LANGUAGES, key="language")
         dc.toggle(tr("dark_lbl"), key="dark_mode")
 
-    tabs = tr("tabs")
-    tab_desk, tab_val, tab_tel = st.tabs(tabs)
+    tab_desk, tab_val, tab_tel = st.tabs(tr("tabs"))
 
     # --------------------------------------------------------------------------
-    # TAB 1: FARMER-FRIENDLY SPLIT DESK (ZERO PREFILL, TRANSLATED, CONCISE)
+    # TAB 1: FARMER-FRIENDLY SPLIT WORKBENCH (CTAs ABOVE THE FOLD)
     # --------------------------------------------------------------------------
     with tab_desk:
-        left_col, right_col = st.columns([1.04, 1.24], gap="medium")
+        left_col, right_col = st.columns([1.0, 1.25], gap="large")
 
         with left_col:
             st.markdown(f"**{tr('step1')}**")
+            _lk = st.session_state.language
+            _fmt = lambda v, _tbl=OPTION_TR.get(_lk, {}): _tbl.get(v, v)
             c1, c2 = st.columns(2, gap="small")
             c_pick = c1.selectbox(tr("country"), GLOBAL_COUNTRIES, key="country_pick")
             if c_pick == "Other (Type Country)":
@@ -832,76 +913,72 @@ def main():
                 prof["country"] = c_pick
 
             prof["district"] = c2.text_input(tr("district"), value=prof["district"], placeholder=tr("district_ph"))
-            s1, s2 = st.columns(2, gap="small")
-            prof["season"] = s1.selectbox(tr("season"), SEASONS, index=SEASONS.index(prof["season"]) if prof["season"] in SEASONS else 0)
-            prof["soil"] = s2.selectbox(tr("soil"), SOIL_TYPES, index=SOIL_TYPES.index(prof["soil"]) if prof["soil"] in SOIL_TYPES else 0)
-            g1, g2 = st.columns(2, gap="small")
-            prof["stage"] = g1.selectbox(tr("stage"), CROP_STAGES, index=CROP_STAGES.index(prof["stage"]) if prof["stage"] in CROP_STAGES else 0)
-            prof["style"] = g2.selectbox(tr("style"), FARM_STYLES, index=FARM_STYLES.index(prof["style"]) if prof["style"] in FARM_STYLES else 0)
+            s1, s2, s3 = st.columns(3, gap="small")
+            prof["season"] = s1.selectbox(tr("season"), SEASONS, index=SEASONS.index(prof["season"]) if prof["season"] in SEASONS else 0, key=f"sb_season_{_lk}", format_func=_fmt)
+            prof["soil"] = s2.selectbox(tr("soil"), SOIL_TYPES, index=SOIL_TYPES.index(prof["soil"]) if prof["soil"] in SOIL_TYPES else 0, key=f"sb_soil_{_lk}", format_func=_fmt)
+            prof["stage"] = s3.selectbox(tr("stage"), CROP_STAGES, index=CROP_STAGES.index(prof["stage"]) if prof["stage"] in CROP_STAGES else 0, key=f"sb_stage_{_lk}", format_func=_fmt)
 
-            st.markdown(f"**{tr('pillar')}**")
+            p_col, st_col = st.columns([1.25, 1.0], gap="small")
             def _on_pillar():
-                np = st.session_state.pillar_sb
+                np = st.session_state[f"sb_pillar_{_lk}"]
                 st.session_state.active_pillar = np
                 st.session_state.temp_val = PILLARS[np]["temp"]
 
-            st.selectbox(tr("pillar"), list(PILLARS.keys()), key="pillar_sb", on_change=_on_pillar, label_visibility="collapsed")
+            p_col.selectbox(tr("pillar"), list(PILLARS.keys()), index=list(PILLARS.keys()).index(st.session_state.active_pillar), key=f"sb_pillar_{_lk}", on_change=_on_pillar, format_func=_fmt)
+            prof["style"] = st_col.selectbox(tr("style"), FARM_STYLES, index=FARM_STYLES.index(prof["style"]) if prof["style"] in FARM_STYLES else 0, key=f"sb_style_{_lk}", format_func=_fmt)
             cur_p = st.session_state.active_pillar
-            render_html(f'<div class="wb-card" style="display:flex; align-items:center; gap:10px;">{icon_img(PILLARS[cur_p]["icon"], cur_p, px=34)}<div><strong>{html.escape(cur_p)}</strong><div style="font-size:0.82rem; opacity:0.86;">{html.escape(PILLARS[cur_p]["focus"])}</div></div></div>')
 
-            st.text_area(tr("question"), key="question_box", height=94, placeholder=tr("question_ph"))
-
-            with st.expander(tr("adv_title"), expanded=False):
-                prof["scale"] = st.selectbox(tr("scale"), FARM_SCALES, index=FARM_SCALES.index(prof["scale"]) if prof["scale"] in FARM_SCALES else 0)
-                m_col, t_col = st.columns([1.2, 1.0], gap="small")
-                model_sel = m_col.selectbox("Gemini Model", DEFAULT_ACTIVE_MODELS, index=0)
-                t_col.slider("Temperature", 0.0, 1.0, key="temp_val", step=0.05)
-                d_col, s_col = st.columns([1.2, 1.0], gap="small")
-                d_col.selectbox("Response Length", ["SMS (120 tok)", "Simple Bullets (350 tok)", "Full Field Sheet (700 tok)"], key="depth_choice")
-                s_col.checkbox("Prioritize SMS <=120t", key="sms_focus")
-
-                sp1, sp2 = st.columns([2.0, 1.0], gap="small")
-                p_pick = sp1.selectbox("Country Demo Shortcut", list(PILOT_PRESETS.keys()))
-                if sp2.button("Fill Example", width="stretch"):
-                    load_pilot_shortcut(p_pick)
-                    st.rerun()
-
-                matching_fa1 = [x for x in FA1_PROMPT_LIBRARY if x["pillar"] == cur_p]
-                fp1, fp2 = st.columns([2.0, 1.0], gap="small")
-                fa1_pick = fp1.selectbox("FA1 Prompt Bank (1A-5C)", [f"{x['id']} · {x['region']}" for x in matching_fa1])
-                if fp2.button("Load FA1", width="stretch"):
-                    code = fa1_pick.split(" · ")[0]
-                    st.session_state.question_box = next(x["prompt"] for x in matching_fa1 if x["id"] == code)
-                    st.rerun()
+            st.text_area(tr("question"), key="question_box", height=74, placeholder=tr("question_ph"))
 
             b1, b2 = st.columns(2, gap="small")
             run_live = b1.button(tr("btn_ask"), type="primary", width="stretch")
             run_sample = b2.button(tr("btn_sample"), width="stretch")
 
-            if st.button(tr("btn_wx"), width="stretch"):
+            wx_col, ev_col = st.columns([1.3, 1.0], gap="small")
+            if wx_col.button(tr("btn_wx"), width="stretch"):
                 wx = fetch_5day_forecast(prof["district"], prof["country"])
                 if wx:
                     st.session_state.weather = wx
-                    st.toast(f"{wx['city']}: {wx['temp_c']}C, {wx['humidity']}% RH")
+                    st.toast(f"Weather loaded for {wx['city']}: {wx['temp_c']}°C")
+            def _sync_eval_tab1():
+                st.session_state.eval_mode = bool(st.session_state.eval_tab1_cb)
+            ev_col.toggle(tr("eval_lbl"), value=bool(st.session_state.eval_mode), key="eval_tab1_cb", on_change=_sync_eval_tab1)
 
-            if st.session_state.weather:
-                wx = st.session_state.weather
-                st.caption(f"**{wx['city']}:** {wx['temp_c']}°C · {wx['humidity']}% RH · {wx['wind_kmh']} km/h")
-                df_w = pd.DataFrame(wx["days"])
-                base = alt.Chart(df_w).encode(x=alt.X("Day:N", title=None))
-                bars = base.mark_bar(color="#0284C7", opacity=0.45, cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(y=alt.Y("Rain_mm:Q", title="Rain (mm)"))
-                line = base.mark_line(color=T["accent"], point=True, strokeWidth=2.4).encode(y=alt.Y("Max_C:Q", title="Max Temp (°C)"))
-                chart = alt.layer(bars, line).resolve_scale(y="independent").properties(height=150, background="transparent").configure_axis(labelColor=T["ink"], titleColor=T["muted"], gridColor=T["border"]).configure_view(stroke=None)
-                st.altair_chart(chart, width="stretch")
+            model_sel = DEFAULT_ACTIVE_MODELS[0]
+            if st.session_state.eval_mode:
+                with st.expander(tr("adv_title"), expanded=True):
+                    prof["scale"] = st.selectbox("Farm Size", FARM_SCALES, index=FARM_SCALES.index(prof["scale"]) if prof["scale"] in FARM_SCALES else 0)
+                    m_col, t_col = st.columns([1.2, 1.0], gap="small")
+                    model_sel = m_col.selectbox("Gemini Model", DEFAULT_ACTIVE_MODELS, index=0)
+                    t_col.slider("Temperature", 0.0, 1.0, key="temp_val", step=0.05)
+                    d_col, s_col = st.columns([1.2, 1.0], gap="small")
+                    d_col.selectbox("Response Length", ["SMS (120 tok)", "Simple Bullets (350 tok)", "Full Field Sheet (700 tok)"], key="depth_choice")
+                    s_col.checkbox("Prioritize SMS <=120t", key="sms_focus")
 
-        # Handle Demo / Live Actions cleanly
+                    sp1, sp2 = st.columns([2.0, 1.0], gap="small")
+                    p_pick = sp1.selectbox("Country Demo Shortcut", list(PILOT_PRESETS.keys()))
+                    if sp2.button("Fill Example", width="stretch"):
+                        load_pilot_shortcut(p_pick)
+                        st.rerun()
+
+                    matching_fa1 = [x for x in FA1_PROMPT_LIBRARY if x["pillar"] == cur_p]
+                    fp1, fp2 = st.columns([2.0, 1.0], gap="small")
+                    fa1_pick = fp1.selectbox("FA1 Guide Shortcut", [f"{x['id']} · {x['title']}" for x in matching_fa1])
+                    if fp2.button("Load Guide", width="stretch"):
+                        code = fa1_pick.split(" · ")[0]
+                        st.session_state.question_box = next(x["prompt"] for x in matching_fa1 if x["id"] == code)
+                        st.rerun()
+
         if run_sample:
-            sk = next((k for k, v in PILOT_PRESETS.items() if v["country"] == prof["country"]), "India (Rajasthan Aug)")
-            q_used = st.session_state.question_box.strip() or PILOT_PRESETS[sk]["question"]
+            sk = next((k for k, v in PILOT_PRESETS.items() if v["country"] == prof["country"]), None)
+            exact_match = sk is not None
+            sk_use = sk or "India (Rajasthan Aug)"
+            q_used = st.session_state.question_box.strip() or PILOT_PRESETS[sk_use]["question"]
             sys_m, usr_m = build_agronova_prompts(prof, cur_p, q_used, st.session_state.weather, st.session_state.sms_focus)
-            demo = dict(GROUNDED_SAMPLES[sk])
+            demo = dict(GROUNDED_SAMPLES[sk_use])
+            fallback_msg = "" if exact_match else f"Showing Regional Benchmark ({sk_use}) — enter a GEMINI_API_KEY in Sidebar/Secrets for live {prof['country']} advice."
             st.session_state.current_plan = demo
-            st.session_state.current_meta = {"source": f"Demo Reference ({sk})", "prompt": f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}", "raw_text": json.dumps(demo, indent=2)}
+            st.session_state.current_meta = {"source": f"Demo Example ({sk_use})", "fallback_notice": fallback_msg, "prompt": f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}", "raw_text": json.dumps(demo, indent=2)}
             st.rerun()
 
         if run_live:
@@ -909,7 +986,7 @@ def main():
             if not q_txt:
                 st.warning(tr("need_q"))
             elif not api_key:
-                st.warning("Missing GEMINI_API_KEY in `.streamlit/secrets.toml` / `.env` / Sidebar — or click Demo Answer cleanly.")
+                st.warning("No GEMINI_API_KEY configured in `.streamlit/secrets.toml` / Sidebar — click 'View Demo Answer' to preview structured steps.")
             else:
                 tok_limit = 180 if "120" in st.session_state.depth_choice else (750 if "700" in st.session_state.depth_choice else 450)
                 sys_m, usr_m = build_agronova_prompts(prof, cur_p, q_txt, st.session_state.weather, st.session_state.sms_focus)
@@ -917,18 +994,22 @@ def main():
                     plan, raw_txt, used_m, dt_s = call_gemini_live(api_key, model_sel, sys_m, usr_m, st.session_state.temp_val, tok_limit, DEFAULT_ACTIVE_MODELS)
                 if plan:
                     st.session_state.current_plan = plan
-                    st.session_state.current_meta = {"source": f"Live Gemini · {used_m} ({dt_s}s)", "prompt": f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}", "raw_text": raw_txt}
-                    st.session_state.telemetry_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Language": prof["language"], "Pillar": cur_p, "Model": used_m, "Temp": st.session_state.temp_val, "Latency_s": dt_s, "Status": "OK"})
+                    st.session_state.current_meta = {"source": f"Live Advice · {used_m} ({dt_s}s)", "fallback_notice": "", "prompt": f"[SYSTEM]\n{sys_m}\n\n[USER]\n{usr_m}", "raw_text": raw_txt}
+                    st.session_state.telemetry_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Language": prof["language"], "Topic": cur_p, "Model": used_m, "Temp": st.session_state.temp_val, "Latency_s": dt_s, "Status": "OK"})
                     st.rerun()
                 else:
-                    st.session_state.telemetry_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Language": prof["language"], "Pillar": cur_p, "Model": used_m, "Temp": st.session_state.temp_val, "Latency_s": dt_s, "Status": f"ERR: {raw_txt[:65]}"})
+                    st.session_state.telemetry_logs.insert(0, {"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Language": prof["language"], "Topic": cur_p, "Model": used_m, "Temp": st.session_state.temp_val, "Latency_s": dt_s, "Status": f"ERR: {raw_txt[:65]}"})
                     st.error(f"Gemini API error: {raw_txt}")
 
         with right_col:
             plan = st.session_state.current_plan
+            if st.session_state.weather:
+                with st.container(key="wx_card"):
+                    render_weather_card(st.session_state.weather, T)
+
             if not plan:
                 render_html(f"""
-                <div class="wb-card" style="padding:1.8rem;">
+                <div class="wb-card" style="padding:1.6rem;">
                   <div class="wb-kicker">{html.escape(tr('kicker'))}</div>
                   <h3 style="margin:0.35rem 0;">{html.escape(tr('empty_title'))}</h3>
                 </div>
@@ -936,6 +1017,8 @@ def main():
                 st.markdown(tr("empty_body"))
             else:
                 meta = st.session_state.current_meta
+                if meta.get("fallback_notice"):
+                    st.info(meta["fallback_notice"])
                 risk = plan.get("risk_level", "Moderate")
                 r_col = T["risk"] if "High" in risk else (T["warn"] if "Moderate" in risk else T["accent"])
                 render_html(f"""
@@ -950,12 +1033,15 @@ def main():
                 """)
 
                 v_modes = tr("v_modes")
-                v_mode = st.radio("View Mode", v_modes, horizontal=True, label_visibility="collapsed")
+                show_eval_views = bool(st.session_state.eval_mode)
+                v_mode = st.radio("View Mode", v_modes if show_eval_views else [v_modes[0], v_modes[1]], horizontal=True, label_visibility="collapsed")
                 if v_mode == v_modes[1]:
                     d1, d2 = st.columns(2, gap="small")
+                    d1.markdown("**Before (Unstructured AI Paragraph)**")
                     d1.info(plan.get("raw_before", "Long generic text before formatting."))
+                    d2.markdown("**After (Structured Action + Why)**")
                     d2.success("\n\n".join(f"**{r['title']}:** {r['what_to_do']} *(Why: {r['why_it_works']})*" for r in plan.get("recommendations", [])))
-                elif v_mode == v_modes[2]:
+                elif show_eval_views and v_mode == v_modes[2]:
                     st.markdown("**Exact Raw Gemini Output**")
                     st.code(meta.get("raw_text", ""), language="json")
                     st.markdown("**Compiled System & User Prompt**")
@@ -989,22 +1075,22 @@ def main():
                 ex2.download_button("SMS (.txt)", sms, file_name="agronova_sms.txt", mime="text/plain", width="stretch")
 
                 with st.expander(tr("chk_title"), expanded=False):
-                    chk_vals = [st.checkbox(q, value=True, key=f"fchk_{i}_{len(st.session_state.checklist_history)}") for i, q in enumerate(tr("chk_items"))]
+                    chk_vals = [st.checkbox(q, value=False, key=f"fchk_{i}_{len(st.session_state.checklist_history)}") for i, q in enumerate(tr("chk_items"))]
                     r_note = st.text_input(tr("chk_note"), key=f"fnote_{len(st.session_state.checklist_history)}")
                     if st.button(tr("chk_btn"), width="stretch"):
                         score = sum(1 for c in chk_vals if c)
-                        st.session_state.checklist_history.append({"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Pillar": cur_p, "Headline": plan.get("headline", ""), "Score": f"{score}/5", "Pct": score * 20, "Note": r_note.strip() or "Verified"})
-                        st.toast(f"{score}/5")
+                        st.session_state.checklist_history.append({"Time": datetime.now().strftime("%H:%M:%S"), "Country": prof["country"], "Topic": cur_p, "Headline": plan.get("headline", ""), "Score": f"{score}/5", "Pct": score * 20, "Note": r_note.strip() or "Checked"})
+                        st.toast(f"Saved {score}/5 quality check to Activity Log")
 
     # --------------------------------------------------------------------------
-    # TAB 2: ALL 15 FA1 PROMPTS & MULTI-COUNTRY GROUNDING
+    # TAB 2: READY-MADE FARMING EXAMPLES (15 GUIDES + COUNTRY BENCHMARKS)
     # --------------------------------------------------------------------------
     with tab_val:
-        st.markdown("### All 15 FA1 Prompts (`1A` to `5C`) Across All 5 Pillars")
-        fa1_rows = "".join(f"<tr><td><strong>{x['id']}</strong></td><td>{html.escape(x['pillar'])}</td><td>{html.escape(x['region'])}</td><td>{html.escape(x['summary'])}</td></tr>" for x in FA1_PROMPT_LIBRARY)
-        render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>ID</th><th>Pillar</th><th>Region</th><th>Expected Simple Output</th></tr></thead><tbody>{fa1_rows}</tbody></table></div>')
+        st.markdown("### 15 Ready-Made Farming Guides Across All 5 Focus Areas")
+        fa1_rows = "".join(f"<tr><td><strong>{html.escape(x['title'])}</strong> <span class='wb-tag'>{x['id']}</span></td><td>{html.escape(tr_opt(x['pillar']))}</td><td>{html.escape(x['region'])}</td><td>{html.escape(x['summary'])}</td></tr>" for x in FA1_PROMPT_LIBRARY)
+        render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Guide Scenario</th><th>Area</th><th>Region</th><th>Practical Outcome</th></tr></thead><tbody>{fa1_rows}</tbody></table></div>')
 
-        st.markdown("### Multi-Country Testing & Prompt Refinements (`India · Ghana · Canada + Cross-Checks`)")
+        st.markdown("### Multi-Country Accuracy Checks (`India · Ghana · Canada + Cross-Checks`)")
         val_data = [
             ("India (Rajasthan Aug)", "ICAR / CAZRI Jodhpur", "Removed generic flood advice", "Short What + Why bullets + 120-tok SMS"),
             ("Ghana (Tamale Maize)", "Ghana MoFA / CSIR-SARI", "Prioritized ash/neem before chemicals", "Added cross-tied soil ridges for erratic rains"),
@@ -1016,34 +1102,27 @@ def main():
         val_rows = "".join(f"<tr><td><strong>{p}</strong></td><td>{s}</td><td>{c}</td><td>{r}</td></tr>" for p, s, c, r in val_data)
         render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Test Region</th><th>Trusted Authority</th><th>Safety Check</th><th>Refinement Made</th></tr></thead><tbody>{val_rows}</tbody></table></div>')
 
-        st.markdown("### Iterative Prompt Optimization (`v1 -> v2 -> v3`) &amp; Parameter Sensitivity")
-        opt_data = [
-            ("v1 (Open Sentence)", "temp=0.90 | 700 tok", "Multi-paragraph prose; suggested excess water/sprays on sandy soil", "Framed XML <FARM_PROFILE> boundaries; dropped Temp to 0.15-0.25"),
-            ("v2 (Plain Bullets)", "temp=0.35 | 350 tok", "Listed crops cleanly but omitted soil/frost causal 'Why' reasons", "Mandated JSON schema pairing <=15w What + <=14w Why per action"),
-            ("v3 (Multilingual Safe)", "temp=0.15-0.25 | 120/350/700t", "100% regional specificity, 7-language UI, Raw Output & KVK gate", "Added <=120-token offline SMS mode & 429/503 exponential backoff"),
-        ]
-        opt_rows = "".join(f"<tr><td><strong>{v}</strong></td><td>{p}</td><td>{w}</td><td>{r}</td></tr>" for v, p, w, r in opt_data)
-        render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Version</th><th>Tuning Setting</th><th>Weakness Caught</th><th>Optimization Applied</th></tr></thead><tbody>{opt_rows}</tbody></table></div>')
-
     # --------------------------------------------------------------------------
-    # TAB 3: USAGE TELEMETRY, MATPLOTLIB CHART & 5-POINT CHECKLIST AUDIT
+    # TAB 3: ACTIVITY & QUALITY CHECK (+ EVALUATOR v1->v3 LEDGER)
     # --------------------------------------------------------------------------
     with tab_tel:
         m1, m2, m3 = st.columns(3, gap="medium")
-        m1.metric("Live Gemini Calls", len(st.session_state.telemetry_logs))
-        m2.metric("Completed Checklists", len(st.session_state.checklist_history))
+        m1.metric("Live Questions Answered", len(st.session_state.telemetry_logs))
+        m2.metric("Completed Quality Checks", len(st.session_state.checklist_history))
         avg_s = f"{sum(x['Pct'] for x in st.session_state.checklist_history)//len(st.session_state.checklist_history)}%" if st.session_state.checklist_history else "0/5 (None)"
         m3.metric("Avg Quality Score", avg_s)
 
         if st.session_state.telemetry_logs:
             df_t = pd.DataFrame(st.session_state.telemetry_logs)
-            st.dataframe(df_t, width="stretch", hide_index=True)
-            fig, ax = plt.subplots(figsize=(6.0, 2.3))
+            t_hdr = "".join(f"<th>{html.escape(c)}</th>" for c in df_t.columns)
+            t_rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(r[c]))}</td>" for c in df_t.columns) + "</tr>" for _, r in df_t.iterrows())
+            render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr>{t_hdr}</tr></thead><tbody>{t_rows}</tbody></table></div>')
+            fig, ax = plt.subplots(figsize=(6.0, 2.2))
             fig.patch.set_facecolor(T["card"])
             ax.set_facecolor(T["card"])
-            counts = df_t["Pillar"].value_counts()
+            counts = df_t["Topic"].value_counts()
             ax.barh(counts.index, counts.values, color=T["accent"])
-            ax.set_title("Live Queries by FA1 Farming Pillar", color=T["ink"], fontsize=10, fontweight="bold")
+            ax.set_title("Live Questions by Farming Topic", color=T["ink"], fontsize=10, fontweight="bold")
             ax.tick_params(colors=T["ink"], labelsize=8.5)
             for sp in ax.spines.values():
                 sp.set_visible(False)
@@ -1052,12 +1131,23 @@ def main():
             plt.close(fig)
             st.download_button("Export Usage Logs (.csv)", df_t.to_csv(index=False), file_name="agronova_telemetry.csv", mime="text/csv")
         else:
-            st.info("Clean session (0 live queries logged). Ask a question in Tab 1 to record live Gemini latency, country, and pillar metrics.")
+            st.info("Clean session (0 live queries logged). Ask a question in Tab 1 to record live country, language, and quality metrics.")
 
         if st.session_state.checklist_history:
             df_c = pd.DataFrame(st.session_state.checklist_history)
-            st.dataframe(df_c, width="stretch", hide_index=True)
-            st.download_button("Export Feedback Checklist (.csv)", df_c.to_csv(index=False), file_name="agronova_checklist.csv", mime="text/csv")
+            c_hdr = "".join(f"<th>{html.escape(c)}</th>" for c in df_c.columns)
+            c_rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(r[c]))}</td>" for c in df_c.columns) + "</tr>" for _, r in df_c.iterrows())
+            render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr>{c_hdr}</tr></thead><tbody>{c_rows}</tbody></table></div>')
+            st.download_button("Export Quality Checklist (.csv)", df_c.to_csv(index=False), file_name="agronova_checklist.csv", mime="text/csv")
+
+        st.markdown("### Evaluator Prompt Tuning Ledger (`v1 -> v2 -> v3`)")
+        opt_data = [
+            ("v1 (Open Sentence)", "temp=0.90 | 700 tok", "Multi-paragraph prose; suggested excess water/sprays on sandy soil", "Framed XML <FARM_PROFILE> boundaries; dropped Temp to 0.15-0.25"),
+            ("v2 (Plain Bullets)", "temp=0.35 | 350 tok", "Listed crops cleanly but omitted soil/frost causal 'Why' reasons", "Mandated JSON schema pairing <=15w What + <=14w Why per action"),
+            ("v3 (Multilingual Safe)", "temp=0.15-0.25 | 120/350/700t", "100% regional specificity, 7-language UI, Raw Output & KVK gate", "Added <=120-token offline SMS mode & 429/503 exponential backoff"),
+        ]
+        opt_rows = "".join(f"<tr><td><strong>{v}</strong></td><td>{p}</td><td>{w}</td><td>{r}</td></tr>" for v, p, w, r in opt_data)
+        render_html(f'<div class="wb-card" style="overflow-x:auto;"><table class="wb-tbl"><thead><tr><th>Version</th><th>Tuning Setting</th><th>Weakness Caught</th><th>Optimization Applied</th></tr></thead><tbody>{opt_rows}</tbody></table></div>')
 
 
 if __name__ == "__main__":

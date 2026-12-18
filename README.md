@@ -1,37 +1,13 @@
-### Cross-Device & Browser Verification
-
-| Viewport Profile | Theme / Language Tested | Layout & Functional Result Verified |
-| :--- | :--- | :--- |
-| **Desktop (`1400x850`)** | Light (`#F6F8F5`) + `English` / `Hindi` | Clean split-rail layout, zero prefilled questions, `What + Why` cards, `<=120`-tok SMS receipt, `0` console/Streamlit errors |
-| **Desktop (`1400x850`)** | Forest Dark (`#0B110D`) + `⋮` Menu Sync | High-contrast dark surfaces, readable dropdowns/expanders, synchronized `Dark Mode` toggle and `⋮` theme menu |
-| **Mobile (`412x915`)** | Light (`#F6F8F5`) Responsive Stack | Single-column responsive form and `What + Why` cards with `0px` horizontal overflow (`scrollWidth <= innerWidth`) |
-
 <p align="center">
   <img src="assets/svg/agronova_hero.svg" alt="AgroNova AI Architecture from Regional Plot Context and Live Weather to Structured What + Why Agronomy Output" width="880"/>
 </p>
 
 # AgroNova AI
 
-### Cross-Device & Browser Verification
-
-| Viewport Profile | Theme / Language Tested | Layout & Functional Result Verified |
-| :--- | :--- | :--- |
-| **Desktop (`1400x850`)** | Light (`#F6F8F5`) + `English` / `Hindi` | Clean split-rail layout, zero prefilled questions, `What + Why` cards, `<=120`-tok SMS receipt, `0` console/Streamlit errors |
-| **Desktop (`1400x850`)** | Forest Dark (`#0B110D`) + `⋮` Menu Sync | High-contrast dark surfaces, readable dropdowns/expanders, synchronized `Dark Mode` toggle and `⋮` theme menu |
-| **Mobile (`412x915`)** | Light (`#F6F8F5`) Responsive Stack | Single-column responsive form and `What + Why` cards with `0px` horizontal overflow (`scrollWidth <= innerWidth`) |
-
 <p align="center">
   <strong>Multilingual Smart Farming Assistant with Concise What + Why Reasoning and Offline SMS Delivery</strong><br/>
   <sub>SDG 2 Zero Hunger &amp; SDG 13 Climate Action &nbsp;|&nbsp; CRS: Artificial Intelligence &nbsp;|&nbsp; Course: Generative A.I (IDAI103)</sub>
 </p>
-
-### Cross-Device & Browser Verification
-
-| Viewport Profile | Theme / Language Tested | Layout & Functional Result Verified |
-| :--- | :--- | :--- |
-| **Desktop (`1400x850`)** | Light (`#F6F8F5`) + `English` / `Hindi` | Clean split-rail layout, zero prefilled questions, `What + Why` cards, `<=120`-tok SMS receipt, `0` console/Streamlit errors |
-| **Desktop (`1400x850`)** | Forest Dark (`#0B110D`) + `⋮` Menu Sync | High-contrast dark surfaces, readable dropdowns/expanders, synchronized `Dark Mode` toggle and `⋮` theme menu |
-| **Mobile (`412x915`)** | Light (`#F6F8F5`) Responsive Stack | Single-column responsive form and `What + Why` cards with `0px` horizontal overflow (`scrollWidth <= innerWidth`) |
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-14532D?style=flat-square&logo=python&logoColor=white" alt="Python"/>
@@ -52,22 +28,14 @@
 | **Visual Assets** | Downsampled 3D agronomy pillars, farmer personas, and SVG visuals | [assets/](assets/) |
 | **Live App URL** | Hosted Streamlit Community Cloud deployment | *Pending final Streamlit Community Cloud deployment link* |
 
-### Cross-Device & Browser Verification
-
-| Viewport Profile | Theme / Language Tested | Layout & Functional Result Verified |
-| :--- | :--- | :--- |
-| **Desktop (`1400x850`)** | Light (`#F6F8F5`) + `English` / `Hindi` | Clean split-rail layout, zero prefilled questions, `What + Why` cards, `<=120`-tok SMS receipt, `0` console/Streamlit errors |
-| **Desktop (`1400x850`)** | Forest Dark (`#0B110D`) + `⋮` Menu Sync | High-contrast dark surfaces, readable dropdowns/expanders, synchronized `Dark Mode` toggle and `⋮` theme menu |
-| **Mobile (`412x915`)** | Light (`#F6F8F5`) Responsive Stack | Single-column responsive form and `What + Why` cards with `0px` horizontal overflow (`scrollWidth <= innerWidth`) |
-
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
 
 ## 1. Transforming FA1 Ideation into Working Software
 
 AgroNova AI translates the `4`-quadrant FA1 ideation storyboard (all **`5` compulsory modules** and **`15` prompts `1A` through `5C`**) into a plain-language Streamlit application tested for **India**, **Ghana**, and **Canada**, plus `21+` additional agricultural nations and an **"Other (Type Country)"** custom field.
 
-1. **Zero Prefilled Questions & Beginner-Friendly Inputs:** The question box opens completely blank with simple labels (`Your Country`, `Village or District`, `Season`, `Soil Type`, `Crop Stage`, `What Do You Need Help With?`), while model parameters stay neatly inside an optional *"AI Model Tuning & Reviewer Test Shortcuts"* section.
-2. **Full-Page Live Translation (`7` Languages):** Choosing **Preferred Language** (`English`, `Hindi`, `Twi / Akan`, `French`, `Swahili`, `Spanish`, `Portuguese`) switches tabs, headings, form fields, buttons, `What/Why` headers, SMS headings, and the 5-point checklist live, and instructs Gemini to respond natively in that language.
+1. **Zero Prefilled Questions & Beginner-Friendly Inputs:** The question box opens completely blank with simple labels (`Your Country`, `Village or District`, `Season`, `Soil Type`, `Crop Stage`, `What Do You Need Help With?`), while model parameters stay neatly inside an optional **Evaluator & AI Diagnostics Mode**.
+2. **Full-Page Live Translation (`7` Languages):** Choosing **Preferred Language** (`English`, `Hindi`, `Twi / Akan`, `French`, `Swahili`, `Spanish`, `Portuguese`) switches tabs, headings, form fields, dropdown labels, buttons, `What/Why` headers, SMS headings, and the 5-point checklist live, and instructs Gemini to respond natively in that language.
 3. **Live Global Weather Lookup:** An integrated Open-Meteo geocoder + `5`-day forecast chart resolves any village or country dynamically (`requests` + `Altair`) before dispatching prompts.
 
 ```mermaid
@@ -79,14 +47,6 @@ flowchart LR
     G --> B["Concise What + Why Cards, Raw Gemini Output & Diff View"]
     B --> S["120-Token Offline SMS, Extension Safety Gate & 5-Point Checklist"]
 ```
-
-### Cross-Device & Browser Verification
-
-| Viewport Profile | Theme / Language Tested | Layout & Functional Result Verified |
-| :--- | :--- | :--- |
-| **Desktop (`1400x850`)** | Light (`#F6F8F5`) + `English` / `Hindi` | Clean split-rail layout, zero prefilled questions, `What + Why` cards, `<=120`-tok SMS receipt, `0` console/Streamlit errors |
-| **Desktop (`1400x850`)** | Forest Dark (`#0B110D`) + `⋮` Menu Sync | High-contrast dark surfaces, readable dropdowns/expanders, synchronized `Dark Mode` toggle and `⋮` theme menu |
-| **Mobile (`412x915`)** | Light (`#F6F8F5`) Responsive Stack | Single-column responsive form and `What + Why` cards with `0px` horizontal overflow (`scrollWidth <= innerWidth`) |
 
 <p align="center"><img src="assets/svg/section_divider.svg" alt="" width="780"/></p>
 
