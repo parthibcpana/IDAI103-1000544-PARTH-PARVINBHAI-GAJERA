@@ -45,9 +45,9 @@ st.set_page_config(
 # ------------------------------------------------------------------------------
 
 DEFAULT_ACTIVE_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
-    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash",
 ]
 
 GLOBAL_COUNTRIES = [
@@ -572,9 +572,11 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
     chain = [model] + [m for m in model_pool if m != model]
     last_err = ""
     for cand in chain:
+        skip_rest = False
         if genai_modern is not None:
             client = genai_modern.Client(api_key=api_key)
             for attempt in range(3):
+                retry_transient = False
                 for use_temp in (True, False):
                     try:
                         cfg_args = {"system_instruction": sys_msg, "max_output_tokens": max_tok, "response_mime_type": "application/json"}
@@ -587,12 +589,20 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
                     except Exception as exc:
                         last_err = str(exc)
                         code = getattr(exc, "code", None)
+                        if code in (400, 404) or any(x in last_err.upper() for x in ("404", "NOT_FOUND", "400")):
+                            skip_rest = True
+                            break
                         if (genai_errors and isinstance(exc, genai_errors.APIError) and code in (429, 503)) or code in (429, 503) or any(x in last_err for x in ("429", "503", "UNAVAILABLE")):
                             time.sleep(2 ** attempt)
+                            retry_transient = True
                             break
                         if use_temp and any(k in last_err.lower() for k in ("temperature", "unsupported", "invalid_argument")):
                             continue
                         break
+                if skip_rest or not retry_transient:
+                    break
+        if skip_rest:
+            continue
         for attempt in range(2):
             try:
                 r = requests.post(
@@ -605,6 +615,8 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
                     raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                     return parse_json_response(raw), raw, cand, round(time.perf_counter() - t0, 2)
                 last_err = f"HTTP {r.status_code}: {r.text[:140]}"
+                if r.status_code in (400, 404):
+                    break
                 if r.status_code in (429, 503):
                     time.sleep(2 ** attempt)
                     continue
