@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-14532D?style=flat-square&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Streamlit-Web_App-16A34A?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
-  <img src="https://img.shields.io/badge/google--genai-Gemini_3_&_2.5_Flash-0D9488?style=flat-square&logo=googlegemini&logoColor=white" alt="Google GenAI"/>
+  <img src="https://img.shields.io/badge/google--genai-Gemini_3_Flash-0D9488?style=flat-square&logo=googlegemini&logoColor=white" alt="Google GenAI"/>
   <img src="https://img.shields.io/badge/i18n-7_Languages-0284C7?style=flat-square" alt="Multilingual UI"/>
 </p>
 
@@ -43,7 +43,7 @@ flowchart LR
     U["Farmer Input (7 Languages, 24+ Countries or Other, Soil, Stage)"] --> W["Open-Meteo Dynamic Geocoder & 5-Day Rain/Temp"]
     U --> P["Structured Prompt Compiler (5 Pillars, Prompts 1A to 5C)"]
     W --> P
-    P --> G["google-genai Engine (gemini-3-flash-preview -> 3.1-flash-lite-preview -> 2.5-flash, 404 Fast-Fail & 429/503 Backoff)"]
+    P --> G["google-genai Engine (gemini-3-flash-preview -> 3.1-flash-lite-preview -> 3.1-flash-lite, 404 Fast-Fail & 429/503 Backoff)"]
     G --> B["Concise What + Why Cards, Raw Gemini Output & Diff View"]
     B --> S["120-Token Offline SMS, Extension Safety Gate & 5-Point Checklist"]
 ```
@@ -67,7 +67,7 @@ Raw generative paragraphs overwhelm non-technical farmers with dense prose. Ever
 
 ### Active Free-Tier Gemini Client & Retry Architecture
 - **Official SDK Migration (`google-genai`):** `requirements.txt` uses `google-genai` because it is Google's official active SDK replacing deprecated `google-generativeai` and retired `gemini-1.5` endpoints referenced in the brief.
-- **Model Routing:** Defaults to **`gemini-3-flash-preview`** for fast low-latency advice, falls back cleanly via **`gemini-3.1-flash-lite-preview`** and **`gemini-2.5-flash`** with immediate `404` fast-fail and `429`/`503` exponential backoff.
+- **Model Routing:** Defaults to **`gemini-3-flash-preview`** for fast low-latency advice, falls back cleanly via **`gemini-3.1-flash-lite-preview`** and **`gemini-3.1-flash-lite`** on `v1beta` with immediate `404` fast-fail and `429`/`503` exponential backoff.
 - **Resilience (`429` / `503`):** Retries up to `3` attempts with exponential backoff (`1s`, `2s`, `4s`) on busy or rate-limited HTTP codes (`429` / `503`), falls back across lighter models automatically, and checks REST cleanly if needed.
 
 ### Iterative Prompt Optimization (`v1` -> `v2` -> `v3`)

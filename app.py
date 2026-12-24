@@ -47,7 +47,7 @@ st.set_page_config(
 DEFAULT_ACTIVE_MODELS = [
     "gemini-3-flash-preview",
     "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash",
+    "gemini-3.1-flash-lite",
 ]
 
 GLOBAL_COUNTRIES = [
@@ -574,7 +574,10 @@ def call_gemini_live(api_key: str, model: str, sys_msg: str, usr_msg: str, temp:
     for cand in chain:
         skip_rest = False
         if genai_modern is not None:
-            client = genai_modern.Client(api_key=api_key)
+            try:
+                client = genai_modern.Client(api_key=api_key, http_options={"api_version": "v1beta"})
+            except TypeError:
+                client = genai_modern.Client(api_key=api_key)
             for attempt in range(3):
                 retry_transient = False
                 for use_temp in (True, False):
